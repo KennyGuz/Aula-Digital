@@ -1,0 +1,33 @@
+<div class="tickets-container">
+  @if (datos().length > 0) {
+    <div class="tickets-grid">
+      @for (item of datos(); track item.id) {
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <h3>{{ item.titulo }}</h3>
+          </div>
+
+          <div class="ticket-body">
+            <p class="descripcion">
+              {{ item.descripcion.length > 80 ? (item.descripcion) + '...' : item.descripcion }}
+            </p>
+
+            <div class="meta">
+              <span class="estado">{{ item.estado }}</span>
+              <span class="prioridad">{{ item.prioridad }}</span>
+            </div>
+          </div>
+
+          <div class="ticket-footer">
+            <button mat-mini-fab color="primary" class="info-btn" (click)="detalle(item.id)">i</button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="no-tickets">
+      <h2>No hay tickets registrados</h2>
+      <p>Por favor, verifica más tarde o crea un nuevo ticket.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,57 @@
+<!-- tecnico-detalle.component.html -->
+<div class="detail-container">
+  <div class="header-card">
+    <div class="head-left">
+      <div class="avatar-lg">{{ datos()?.nombre?.charAt(0) }}</div>
+      <div>
+        <h2>{{ datos()?.nombre }}</h2>
+        <p class="muted">ID: {{ datos()?.id }}</p>
+      </div>
+    </div>
+
+    <div class="head-right">
+      <div class="stat">
+        <div class="stat-label">Carga</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Disponibilidad</div>
+        <div class="stat-value">
+          <span class="dot" [ngClass]="{ 'green': datos()?.estado_disponibilidad == 'Disponible', 'red': datos()?.estado_disponibilidad != 'Disponible'}"></span>
+          {{ datos()?.estado_disponibilidad == "Disponible" ? "Disponible" : "No disponible" }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-two">
+    <!-- Personal -->
+    <section class="card">
+      <h3>Información Personal</h3>
+      <div class="row"><strong>Email:</strong> <span>{{ datos()?.correo }}</span></div>
+      <div class="row"><strong>Rol:</strong> <span>{{ datos()?.rol || 'Técnico' }}</span></div>
+    </section>
+
+    <!-- Carga y disponibilidad -->
+    <section class="card">
+      <h3>Carga de Trabajo & Disponibilidad</h3>
+
+      <div class="work-item">
+        <div class="work-label">Asignaciones activas</div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-label">Carga relativa</div>
+        <div class="progress-bar">
+        </div>
+      </div>
+
+      <div class="availability">
+        <div><strong>Disponibilidad semanal:</strong></div>
+        <div class="av-grid">
+          <span *ngFor="let d of ['L','M','X','J','V','S','D']" class="av-day"> {{d}} </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>

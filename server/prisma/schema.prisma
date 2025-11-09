@@ -1,0 +1,191 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+//Modelos
+// Modelo Usuario
+model Usuario {
+  id                    Int       @id @default(autoincrement())
+  nombre                String    @db.VarChar(255)
+  correo                String    @db.VarChar(255) @unique
+  contrasena_encriptada String    @db.VarChar(255)
+  rol                   String    @db.VarChar(20)
+  ultimo_inicio_sesion  DateTime?
+  carga_trabajo         Int?
+  estado_disponibilidad String?   @db.VarChar(20)
+  tecnico               Tecnico?  
+  tickets_solicitados   Ticket[]  @relation("Solicitante")
+  historial_tickets     HistorialTicket[] @relation("Responsable")
+  notificaciones_enviadas Notificacion[] @relation("Remitente")
+  notificaciones_recibidas Notificacion[] @relation("Destinatario")
+}
+
+// Modelo Especialidad
+model Especialidad {
+  id                   Int                  @id @default(autoincrement())
+  nombre               String               @db.VarChar(255)
+  tecnicoEspecialidad  TecnicoEspecialidad[] @relation("TecnicoEspecialidad")
+  categoriaEspecialidad CategoriaEspecialidad[] @relation("CategoriaEspecialidad")
+}
+
+// Modelo Tecnico
+model Tecnico {
+  id_usuario            Int                   @id
+  usuario               Usuario               @relation(fields: [id_usuario], references: [id], onDelete: Cascade)
+  tecnicoEspecialidad   TecnicoEspecialidad[] @relation("TecnicoEspecialidad")
+  asignaciones          Asignacion[]          @relation("TecnicoAsignado")
+}
+
+// Modelo TecnicoEspecialidad (N:M entre Tecnico y Especialidad)
+model TecnicoEspecialidad {
+  id_tecnico           Int
+  id_especialidad      Int
+  tecnico              Tecnico              @relation("TecnicoEspecialidad", fields: [id_tecnico], references: [id_usuario], onDelete: Cascade)
+  especialidad         Especialidad         @relation("TecnicoEspecialidad", fields: [id_especialidad], references: [id], onDelete: Cascade)
+  @@id([id_tecnico, id_especialidad])
+}
+
+// Modelo AcuerdoNivelServicio
+model AcuerdoNivelServicio {
+  id                    Int       @id @default(autoincrement())
+  tiempo_max_respuesta  Int
+  tiempo_max_resolucion Int
+  categorias            Categoria[] @relation("CategoriaSLA")
+}
+
+// Modelo Categoria
+model Categoria {
+  id                     Int                    @id @default(autoincrement())
+  nombre                 String                 @db.VarChar(255)
+  id_acuerdo_nivel_servicio Int
+  acuerdo_nivel_servicio AcuerdoNivelServicio  @relation("CategoriaSLA", fields: [id_acuerdo_nivel_servicio], references: [id], onDelete: Restrict)
+  tickets                Ticket[]               @relation("CategoriaTicket")
+  categoriaEtiqueta      CategoriaEtiqueta[]    @relation("CategoriaEtiqueta")
+  categoriaEspecialidad   CategoriaEspecialidad[] @relation("CategoriaEspecialidad")
+}
+
+// Modelo Etiqueta
+model Etiqueta {
+  id                 Int                 @id @default(autoincrement())
+  nombre             String              @db.VarChar(255)
+  categoriaEtiqueta  CategoriaEtiqueta[] @relation("CategoriaEtiqueta")
+}
+
+// Modelo CategoriaEtiqueta (N:M entre Categoria y Etiqueta)
+model CategoriaEtiqueta {
+  id_categoria       Int
+  id_etiqueta        Int
+  categoria          Categoria           @relation("CategoriaEtiqueta", fields: [id_categoria], references: [id], onDelete: Cascade)
+  etiqueta           Etiqueta            @relation("CategoriaEtiqueta", fields: [id_etiqueta], references: [id], onDelete: Cascade)
+  @@id([id_categoria, id_etiqueta])
+}
+
+// Modelo CategoriaEspecialidad (N:M entre Categoria y Especialidad)
+model CategoriaEspecialidad {
+  id_categoria       Int
+  id_especialidad    Int
+  categoria          Categoria           @relation("CategoriaEspecialidad", fields: [id_categoria], references: [id], onDelete: Cascade)
+  especialidad       Especialidad        @relation("CategoriaEspecialidad", fields: [id_especialidad], references: [id], onDelete: Cascade)
+  @@id([id_categoria, id_especialidad])
+}
+
+// Modelo Ticket
+model Ticket {
+  id                 Int            @id @default(autoincrement())
+  titulo             String         @db.VarChar(255)
+  descripcion        String         @db.Text
+  fecha_creacion     DateTime?
+  estado             String?        @db.VarChar(20)
+  prioridad          Int            @db.Int
+  id_solicitante     Int
+  id_categoria       Int
+  fecha_cierre       DateTime?
+  solicitante        Usuario        @relation("Solicitante", fields: [id_solicitante], references: [id], onDelete: Restrict)
+  categoria          Categoria      @relation("CategoriaTicket", fields: [id_categoria], references: [id], onDelete: Restrict)
+  historial_tickets  HistorialTicket[] @relation("TicketHistorial")
+  asignaciones       Asignacion[]   @relation("TicketAsignacion")
+  valoracion         Valoracion?    @relation("TicketValoracion")
+}
+
+// Modelo HistorialTicket
+model HistorialTicket {
+  id              Int       @id @default(autoincrement())
+  id_ticket       Int
+  estado          String    @db.VarChar(20)
+  fecha_cambio    DateTime?
+  id_responsable  Int
+  observaciones   String?   @db.Text
+  ticket          Ticket    @relation("TicketHistorial", fields: [id_ticket], references: [id], onDelete: Cascade)
+  responsable     Usuario   @relation("Responsable", fields: [id_responsable], references: [id], onDelete: Restrict)
+  imagenes        ImagenTicket[] @relation("HistorialImagen")
+}
+
+// Modelo ImagenTicket
+model ImagenTicket {
+  id              Int       @id @default(autoincrement())
+  id_historial    Int
+  url_imagen      String    @db.VarChar(255)
+  fecha_carga     DateTime?
+  historial       HistorialTicket @relation("HistorialImagen", fields: [id_historial], references: [id], onDelete: Cascade)
+}
+
+// Modelo ReglaAutotriage
+model ReglaAutotriage {
+  id               Int          @id @default(autoincrement())
+  nombre           String       @db.VarChar(255)
+  peso_prioridad   Int?
+  peso_tiempo_sla  Int?
+  umbral_carga     Int?
+  activa           Boolean?
+  asignaciones     Asignacion[] @relation("ReglaAsignacion")
+}
+
+// Modelo Asignacion
+model Asignacion {
+  id                 Int             @id @default(autoincrement())
+  id_ticket          Int
+  id_tecnico         Int
+  fecha_asignacion   DateTime?
+  metodo             String          @db.VarChar(10)
+  justificacion      String?         @db.Text
+  id_regla_autotriage Int?
+  ticket             Ticket          @relation("TicketAsignacion", fields: [id_ticket], references: [id], onDelete: Cascade)
+  tecnico            Tecnico         @relation("TecnicoAsignado", fields: [id_tecnico], references: [id_usuario], onDelete: Restrict)
+  regla_autotriage   ReglaAutotriage? @relation("ReglaAsignacion", fields: [id_regla_autotriage], references: [id], onDelete: SetNull)
+}
+
+// Modelo Notificacion
+model Notificacion {
+  id                 Int       @id @default(autoincrement())
+  tipo               String    @db.VarChar(50)
+  id_remitente       Int?
+  id_destinatario    Int
+  fecha              DateTime?
+  estado             String?   @db.VarChar(10)
+  mensaje            String    @db.Text
+  remitente          Usuario?  @relation("Remitente", fields: [id_remitente], references: [id], onDelete: SetNull)
+  destinatario       Usuario   @relation("Destinatario", fields: [id_destinatario], references: [id], onDelete: Cascade)
+}
+
+
+model Valoracion {
+  id        Int       @id @default(autoincrement())
+  id_ticket Int       @unique
+  puntaje   Int       @db.Int
+  comentario String?   @db.Text
+  fecha     DateTime?
+  ticket    Ticket    @relation("TicketValoracion", fields: [id_ticket], references: [id], onDelete: Cascade)
+}
+

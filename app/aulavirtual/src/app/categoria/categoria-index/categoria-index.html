@@ -1,0 +1,34 @@
+<!-- categorias-listado.component.html -->
+<div class="list-container">
+  <h2 class="page-title">Listado de Categorías</h2>
+    @if(datos().length > 0){
+        @for (item of datos(); track item.id) {
+              <div class="cards-grid">
+    <a [routerLink]="['/categoria', item.id]" (click)="['/categoria', item.id]" class="cat-card">
+      <div class="cat-left">
+        <div class="cat-icon">📂</div>
+      </div>
+
+      <div class="cat-mid">
+        <h3 class="name">{{ item.nombre }}</h3>
+        <p class="small">SLA respuesta: {{ item.acuerdo_nivel_servicio.tiempo_max_respuesta }}</p>
+        <p class="small dim">Tickets: {{ item.tickets.length  || 0}}</p>
+      </div>
+
+      <div class="cat-right">
+        <div class="tag-count">{{ item.categoriaEtiqueta.length }} etiquetas</div>
+      </div>
+    </a>
+    
+  </div>
+        }
+
+    }@else {
+  <div *ngIf="!(datos()?.length)" class="empty">
+    No hay categorías registradas.
+  </div>
+    }
+
+
+
+</div>

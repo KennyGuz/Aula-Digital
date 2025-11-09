@@ -1,0 +1,152 @@
+.asignaciones-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titulo-seccion {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.asignacion-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asignacion-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.asignacion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.asignacion-header .id {
+  background: #2563eb;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+
+.asignacion-header .titulo {
+  flex: 1;
+  margin-left: 12px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.asignacion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.descripcion {
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.detalles, .extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.95em;
+  color: #374151;
+}
+
+.asignacion-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+}
+
+.btn-detalle {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-detalle:hover {
+  background: #1e40af;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secundario:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* Colores por estado */
+.pendiente {
+  border-left: 6px solid #f59e0b;
+}
+
+.asignado {
+  border-left: 6px solid #3b82f6;
+}
+
+.enproceso {
+  border-left: 6px solid #10b981;
+}
+
+.resuelto {
+  border-left: 6px solid #8b5cf6;
+}
+
+.cerrado {
+  border-left: 6px solid #6b7280;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .detalles, .extra {
+    flex-direction: column;
+  }
+
+  .asignacion-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-detalle, .btn-secundario {
+    width: 100%;
+  }
+}

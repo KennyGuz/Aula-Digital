@@ -1,0 +1,69 @@
+<div class="ticket-detail-container">
+  <!-- Header -->
+  <div class="ticket-header-card">
+    <div class="left">
+      <h2>{{ datos()?.titulo }}</h2>
+      <div class="badges">
+        <span class="badge estado {{ datos()?.estado}}">
+          {{ datos()?.estado }}
+        </span>
+        <span class="badge prioridad prioridad-{{ datos()?.prioridad }}">
+          Prioridad: {{ datos()?.prioridad }}
+        </span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="info-item">
+        <strong>Solicitante:</strong> {{ datos()?.solicitante?.nombre }}
+      </div>
+      <div class="info-item">
+        <strong>Categoría:</strong> {{datos()?.categoria?.nombre}}
+      </div>
+      <div class="info-item">
+        <strong>Fecha creación:</strong> {{ datos()?.fecha_creacion | date:'dd/MM/yyyy' }}
+      </div>
+      <div class="info-item" *ngIf="datos()?.fecha_cierre">
+        <strong>Fecha cierre:</strong> {{ datos()?.fecha_cierre | date:'dd/MM/yyyy' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Descripción -->
+  <div class="section">
+    <h3>Descripción del Ticket</h3>
+    <p class="descripcion">{{ datos()?.descripcion }}</p>
+  </div>
+
+  <!-- Asignaciones -->
+  @if (datos()?.asignaciones?.length) {
+    <div class="section">
+      <h3>Asignaciones</h3>
+      <div class="asignaciones-list">
+
+        <div class="asignacion-card" *ngFor="let asign of datos()?.asignaciones">
+          <div class="row">
+            <p><strong>Fecha asignación:</strong> {{ asign.fecha_asignacion | date:'dd/MM/yyyy' }}</p>
+          </div>
+          <div class="row">
+            <p><strong>Método:</strong> {{ asign.metodo }}</p>
+          </div>
+          <div class="row">
+            <p><strong>Justificación:</strong> {{ asign.justificacion }}</p>
+          </div>
+          <div class="row">
+            <p><strong>ID Técnico:</strong> {{ asign.id_tecnico }}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  } @else {
+    <div class="section">
+      <h3>Asignaciones</h3>
+      <p><strong>No hay asignaciones asociadas al ticket.</strong></p>
+    </div>
+  }
+
+
+  
+</div>

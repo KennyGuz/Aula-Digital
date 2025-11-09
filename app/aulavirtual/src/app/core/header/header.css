@@ -1,0 +1,81 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background-color: #6E8ABF; /* Azul suave como base */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-email {
+  font-size: var(--mat-sys-body-small);
+  color: #D4A059; /* Naranja suave para contraste */
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.example-header-image {
+  background-image: url("/images/gamepad.png");
+  background-size: cover;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  margin-right: 16px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #D4A059; /* Borde naranja suave */
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 6px #D4A059;
+  }
+}
+
+button.mat-icon-button {
+  border-radius: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+  color: #D4A059; /* Naranja suave para iconos */
+  &:hover {
+    background-color: rgba(212, 160, 89, 0.15);
+    transform: scale(1.1);
+    color: #6E8ABF; /* Azul suave en hover */
+  }
+}
+
+.small-text {
+  font-size: var(--mat-sys-body-small);
+  color: #E8ECEF; /* Gris claro y cálido */
+}
+
+mat-menu {
+  .mat-menu-content {
+    background-color: #6E8ABF; /* Mantiene el azul base */
+    border-radius: 12px;
+    padding: 12px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+mat-badge {
+  .mat-badge-content {
+    font-size: 0.75rem;
+    padding: 0.2em 0.4em;
+    border-radius: 50%;
+    background-color: #A68BB7; /* Púrpura suave */
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+}

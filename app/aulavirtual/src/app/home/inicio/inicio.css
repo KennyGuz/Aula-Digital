@@ -1,0 +1,73 @@
+mat-card {
+  width: 45%;
+  margin: 2em auto;
+  text-align: center;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(135deg, #6E8ABF 0%, #8AA4D1 100%); /* Gradiente azul suave */
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.example-header-image {
+  background-image: url("/images/gamepad.png");
+  background-size: cover;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 0.5em;
+  border: 3px solid #FFD8A6; /* Naranja claro para borde */
+  box-shadow: 0 0 8px rgba(255, 216, 166, 0.4); /* Efecto de brillo sutil */
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+img.mat-card-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+mat-card-header.primary-title {
+  color: #FFFFFF; /* Blanco para texto principal */
+  border-radius: 20px 20px 0 0;
+  padding: 1.5em;
+  background-color: #0054B4; /* Azul educativo original como acento */
+  mat-card-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  mat-card-subtitle {
+    font-size: 1em;
+    font-weight: 400;
+    color: #E0D1F9; /* Púrpura claro para subtítulo */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  .example-header-image {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+mat-card-content.secondary-title {
+  color: #1A1A1A; /* Negro suave para contraste */
+  padding: 1.5em;
+  border-radius: 0 0 20px 20px;
+  background-color: #FFFFFF; /* Fondo blanco para resaltar texto */
+  p.text {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.5;
+    font-weight: 400;
+    text-shadow: none; /* Sin sombra para texto limpio */
+  }
+}

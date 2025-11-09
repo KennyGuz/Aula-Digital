@@ -1,0 +1,33 @@
+.footer {
+  padding: 1em 0;
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  width: 100%;
+  height: fit-content;
+  text-align: center;
+  background-color: #6E8ABF; /* Azul suave como base */
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  color: #FFFFFF; /* Blanco para mayor contraste */
+  font-family: 'Arial', sans-serif;
+}
+
+p {
+  flex: 1 1 auto;
+  text-align: center;
+  margin: 0 10px;
+  font-size: 0.9em;
+  color: #FFFFFF; /* Blanco para texto principal */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Sombra más definida */
+}
+
+.footer a {
+  color: #E0D1F9; /* Púrpura más claro para enlaces, mejor contraste */
+  text-decoration: none;
+  font-weight: 500; /* Negrita sutil para destacar */
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #FFD8A6; /* Naranja claro para hover, más visible */
+}
