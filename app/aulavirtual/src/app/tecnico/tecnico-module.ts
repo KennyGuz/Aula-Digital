@@ -4,16 +4,33 @@ import { CommonModule } from '@angular/common';
 import { TecnicoRoutingModule } from './tecnico-routing-module';
 import { TecnicoIndex } from './tecnico-index/tecnico-index';
 import { TecnicoDetalle } from './tecnico-detalle/tecnico-detalle';
+import { TecnicoForm } from './tecnico-form/tecnico-form';
+import { MatFormField, MatLabel, MatError, MatInputModule } from "@angular/material/input";
+import { MatSelect, MatOption, MatSelectModule } from "@angular/material/select";
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatAnchor } from "@angular/material/button";
 
 
 @NgModule({
   declarations: [
     TecnicoIndex,
-    TecnicoDetalle
+    TecnicoDetalle,
+    TecnicoForm
   ],
   imports: [
     CommonModule,
-    TecnicoRoutingModule
-  ]
+    TecnicoRoutingModule,
+    ReactiveFormsModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatFormField,
+    MatLabel,
+    MatError,
+    MatSelect,
+    MatOption,
+    MatAnchor
+]
 })
 export class TecnicoModule { }

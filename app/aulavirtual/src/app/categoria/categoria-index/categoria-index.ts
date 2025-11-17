@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CategoriaModel } from '../../share/models/CategoriaModel';
 import { CategoriaService } from '../../share/services/api/categotia.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-categoria-index',
@@ -12,10 +12,15 @@ import { Router } from '@angular/router';
 export class CategoriaIndex {
    datos = signal<CategoriaModel[]>([]);
    numero = 0 
-  constructor(private vjService: CategoriaService, 
-    private router: Router){
+   
+  constructor(
+    private vjService: CategoriaService, 
+    private router: Router,
+    private route : ActivatedRoute
+  ){
       this.listTickets()
     }
+   
 
   listTickets(){
     this.vjService.get().subscribe((respuesta: CategoriaModel[]) => {
@@ -27,6 +32,10 @@ export class CategoriaIndex {
   detalle(id: number){
     this.router.navigate(['/categoria', id]);
   }
-  
+
+  actualizarCategoria(id: number){
+    this.router.navigate(['/update/', id]),
+    { relativeTo: this.route };
+  }
   
 }

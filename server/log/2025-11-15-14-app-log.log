@@ -1,0 +1,112 @@
+2025-11-15 14:30:58.775 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.update()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:90:57
+
+  87   id_especialidad: s.id_especialidad,
+  88 }));
+  89 
+→ 90 const updateCategoria = await this.prisma.categoria.update({
+       where: {
+         id: 1
+       },
+       data: {
+         nombre: "Hardware",
+         id_acuerdo_nivel_servicio: 1,
+         categoriaEtiqueta: {
+           deleteMany: {
+             id_categoria: 1
+           },
+           create: [
+             {
+               id_categoria: 1,
+               id_etiqueta: 1
+             }
+           ]
+         },
+         categoriaEspecialidad: {
+           deleteMany: {
+             id_categoria: 1
+           },
+           create: [
+             {
+               id_categoria: 1,
+               id_especialidad: 3
+             }
+           ]
+         }
+       },
+       include: {
+         acuerdo_nivel_servicio: true,
+         categoriaEtiqueta: {
+           include: {
+             etiqueta: true
+           }
+         },
+         categoriaEspecialidad: {
+           include: {
+             especialidad: true
+           }
+         },
+         tickets: true
+       }
+     })
+
+Unknown argument `id_categoria`. Available options are marked with ?.
+2025-11-15 14:31:14.903 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.update()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:90:57
+
+  87   id_especialidad: s.id_especialidad,
+  88 }));
+  89 
+→ 90 const updateCategoria = await this.prisma.categoria.update({
+       where: {
+         id: 1
+       },
+       data: {
+         nombre: "Hardware",
+         id_acuerdo_nivel_servicio: 1,
+         categoriaEtiqueta: {
+           deleteMany: {
+             id_categoria: 1
+           },
+           create: [
+             {
+               id_categoria: 1,
+               id_etiqueta: 1
+             }
+           ]
+         },
+         categoriaEspecialidad: {
+           deleteMany: {
+             id_categoria: 1
+           },
+           create: [
+             {
+               id_categoria: 1,
+               id_especialidad: 3
+             },
+             {
+               id_categoria: 1,
+               id_especialidad: 1
+             }
+           ]
+         }
+       },
+       include: {
+         acuerdo_nivel_servicio: true,
+         categoriaEtiqueta: {
+           include: {
+             etiqueta: true
+           }
+         },
+         categoriaEspecialidad: {
+           include: {
+             especialidad: true
+           }
+         },
+         tickets: true
+       }
+     })
+
+Unknown argument `id_categoria`. Available options are marked with ?.

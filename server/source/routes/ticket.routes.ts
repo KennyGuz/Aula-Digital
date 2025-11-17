@@ -7,8 +7,9 @@ export class TicketRoutes {
         const router= Router()
         const controller=new TicketController()
         
-        router.get('/',controller.get)
+        router.get('/',controller.get);
         router.get("/:id", controller.getById);
+        router.post('/', controller.create);
         return router
     }
 

@@ -1,0 +1,156 @@
+2025-11-16 21:57:29.078 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:50
+
+  48 const body = request.body;
+  49 
+  50 // Crear el ticket con Prisma
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:57:29.019Z"),
+         estado: "Pendiente",
+         prioridad: 2,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.
+2025-11-16 21:57:44.451 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:50
+
+  48 const body = request.body;
+  49 
+  50 // Crear el ticket con Prisma
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:57:44.445Z"),
+         estado: "Pendiente",
+         prioridad: 1,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.
+2025-11-16 21:57:51.969 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:50
+
+  48 const body = request.body;
+  49 
+  50 // Crear el ticket con Prisma
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:57:51.965Z"),
+         estado: "Pendiente",
+         prioridad: 1,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.
+2025-11-16 21:58:59.844 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:48
+
+  48 const body = request.body;
+  49 console.log("BODY RECEIVED:", body);
+  50 
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:58:59.800Z"),
+         estado: "Pendiente",
+         prioridad: 1,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.
+2025-11-16 21:59:09.030 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:48
+
+  48 const body = request.body;
+  49 console.log("BODY RECEIVED:", body);
+  50 
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:59:09.025Z"),
+         estado: "Pendiente",
+         prioridad: 1,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.
+2025-11-16 21:59:33.538 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:51:48
+
+  48 const body = request.body;
+  49 console.log("BODY RECEIVED:", body);
+  50 
+→ 51 const newTicket = await this.prisma.ticket.create({
+       data: {
+         titulo: "Titulo",
+         descripcion: "Descripcion",
+         fecha_creacion: new Date("2025-11-17T03:59:33.533Z"),
+         estado: "Pendiente",
+         prioridad: 2,
+         id_solicitante: null,
+         id_categoria: 1,
+         fecha_cierre: null,
+     +   solicitante: {
+     +     create: UsuarioCreateWithoutTickets_solicitadosInput | UsuarioUncheckedCreateWithoutTickets_solicitadosInput,
+     +     connectOrCreate: UsuarioCreateOrConnectWithoutTickets_solicitadosInput,
+     +     connect: UsuarioWhereUniqueInput
+     +   }
+       }
+     })
+
+Argument `solicitante` is missing.

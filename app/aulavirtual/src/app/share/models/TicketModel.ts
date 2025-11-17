@@ -12,11 +12,11 @@ export interface TicketModel {
   estado: String
   prioridad: number
   id_solicitante: number
-  id_categoria: CategoriaModel
+  id_categoria: number
   fecha_cierre: Date
   solicitante: UsuarioModel
   categoria: CategoriaModel
   historial_tickets: HistorialTicketModel[]
   asignaciones: AsignacionModel[]
-  valoracion: ValoracionModel[]
+  valoracion: ValoracionModel
 }

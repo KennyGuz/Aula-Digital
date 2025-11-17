@@ -9,6 +9,8 @@ export class TecnicoRoutes {
         
         router.get('/',controller.get)
         router.get("/usuario/:id", controller.getByIdUsuario);
+        router.post('/', controller.create)
+        router.put("/:id", controller.update)
         return router
     }
 

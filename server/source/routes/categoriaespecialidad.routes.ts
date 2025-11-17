@@ -9,6 +9,9 @@ export class CategoriaEspecialidadRoutes {
         const controller=new CategoriaEspecialidadController()
         
         router.get('/',controller.get)
+        router.post('/', controller.create)
+        router.delete('/categoria/:id_categoria', controller.deleteByCategoria);
+
         return router
     }
 

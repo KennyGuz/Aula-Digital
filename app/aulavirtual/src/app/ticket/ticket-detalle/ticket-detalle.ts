@@ -3,6 +3,7 @@ import { TicketModel } from '../../share/models/TicketModel';
 import { TicketService } from '../../share/services/api/ticket.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CategoriaModel } from '../../share/models/CategoriaModel';
+import { ValoracionService } from '../../share/services/api/valoracion.service';
 
 @Component({
   selector: 'app-ticket-detalle',
@@ -36,6 +37,15 @@ export class TicketDetalle {
 
   goBack(): void {
     this.router.navigate(['/ticket/']);
+  }
+
+  estrellas(){
+    var star = "";
+    for(let i=0; i < (this.datos()?.valoracion?.puntaje || 0); i++){
+      star += "★";
+    }
+    
+    return star;
   }
 
 }

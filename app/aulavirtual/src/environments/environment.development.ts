@@ -4,5 +4,12 @@ export const environment = {
     endPointTicket: "ticket",
     endPointTecnico: "tecnico",
     endPointCategoria: "categoria",
-    endPointAsignacion: "asignacion"
+    endPointAsignacion: "asignacion",
+    endPointEtiqueta: "etiqueta",
+    endPointEspecialidad: "especialidad",
+    endPointValoracion: "valoracion",
+    endPointCategoriaEspecialidad: "categoriaespecialidad",
+    endPointCategoriaEtiqueta: "categoriaetiqueta",
+    endPointAcuerdoNivelServicio: "acuerdonivelservicio",
+    endPointTecnicoEspecialidad: "tecnicoespecialidad"
 };

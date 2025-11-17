@@ -22,11 +22,14 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TicketDetalle } from './ticket-detalle/ticket-detalle';
+import { A11yModule } from "@angular/cdk/a11y";
+import { TicketForm } from './ticket-form/ticket-form';
 
 @NgModule({
   declarations: [
     TicketIndex,
-    TicketDetalle
+    TicketDetalle,
+    TicketForm
   ],
   imports: [
     CommonModule,
@@ -42,13 +45,14 @@ import { TicketDetalle } from './ticket-detalle/ticket-detalle';
     MatPaginatorModule,
     MatChipsModule,
     MatBadgeModule,
-    MatDialogModule, 
+    MatDialogModule,
     MatRadioModule,
     MatDividerModule,
     MatTooltipModule,
     MatFormFieldModule,
     ReactiveFormsModule,
-    TicketRoutingModule
-  ]
+    TicketRoutingModule,
+    A11yModule
+]
 })
 export class TicketModule { }

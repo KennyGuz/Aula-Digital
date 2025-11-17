@@ -1,0 +1,106 @@
+2025-11-15 11:29:11.850 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:8:53
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.categoria.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:29:23.940 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:8:50
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.ticket.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:30:52.843 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:8:50
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.ticket.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:30:55.437 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:8:53
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.categoria.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:30:57.689 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:8:51
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.usuario.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:31:14.812 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:8:50
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.ticket.findMany(
+Can't reach database server at `localhost:3306`
+
+Please make sure your database server is running at `localhost:3306`.
+2025-11-15 11:41:27.335 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:8:50
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.ticket.findMany(
+Database `auladigital` does not exist
+2025-11-15 11:41:28.937 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:8:53
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.categoria.findMany(
+Database `auladigital` does not exist
+2025-11-15 11:59:56.279 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.ticket.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\ticketController.ts:8:50
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.ticket.findMany(
+Authentication failed against database server, the provided database credentials for `root` are not valid.
+
+Please make sure to provide valid database credentials for the database server at the configured address.
+2025-11-15 11:59:57.775 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoria.findMany()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaController.ts:8:53
+
+  5 prisma = new PrismaClient();
+  6 
+  7 get = async (request: Request, response: Response, next: NextFunction) => {
+→ 8   const plataformas = await this.prisma.categoria.findMany(
+Authentication failed against database server, the provided database credentials for `root` are not valid.
+
+Please make sure to provide valid database credentials for the database server at the configured address.

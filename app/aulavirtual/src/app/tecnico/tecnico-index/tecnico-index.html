@@ -2,20 +2,41 @@
 <div class="list-container">
   <h2 class="page-title">Listado de Técnicos</h2>
 
+  <a [routerLink]="['/tecnico/create']" class="create-btn">
+    <span class="icon">+</span>
+    Crear Tecnico
+  </a>
+
   <div class="cards-grid">
-    <a *ngFor="let tecnico of datos()" [routerLink]="['/tecnico', tecnico.id]" class="tech-card">
-      <div class="tech-card-left">
-        <div class="avatar">{{ tecnico?.nombre?.charAt(0) }}</div>
-      </div>
+    @for(item of datos(); track item.id){
 
-      <div class="tech-card-mid">
-        <h3 class="name">{{ tecnico.nombre }}</h3>
-        <p class="small">{{ tecnico.correo }}</p>
-      </div>
-    </a>
-  </div>
+    <div class="tech-card">
 
-  <div *ngIf="!(datos()?.length)" class="empty">
-    No hay técnicos registrados.
+      <a [routerLink]="['/tecnico', item.id]" class="tech-card-link">
+        <div class="tech-card-left">
+          <div class="avatar">{{ item?.nombre?.charAt(0) }}</div>
+        </div>
+
+        <div class="tech-card-mid">
+          <h3 class="name">{{ item.nombre }}</h3>
+          <p class="small">{{ item.correo }}</p>
+        </div>
+      </a>
+
+      <!-- ⭐ Botón Editar -->
+      <button
+        [routerLink]="['/tecnico/update', item.id]"
+        class="edit-btn"
+        (click)="$event.stopPropagation()"
+      >
+        ✏️ Editar
+      </button>
+
+    </div>
+
+    }
   </div>
 </div>
+
+
+

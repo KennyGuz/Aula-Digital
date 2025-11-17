@@ -8,7 +8,9 @@ export class CategoriaRoutes {
         const controller=new CategoriaController()
         
         router.get('/',controller.get)
-        router.get("/:id", controller.getById);
+        router.get("/:id", controller.getById)
+        router.post('/', controller.create)
+        router.put("/:id", controller.update);
         return router
     }
 

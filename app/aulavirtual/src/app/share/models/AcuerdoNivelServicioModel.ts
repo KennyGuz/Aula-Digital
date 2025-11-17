@@ -1,8 +1,8 @@
 import { CategoriaModel } from "./CategoriaModel"
 
 export interface AcuerdoNivelServicioModel {
-  id: Number
-  tiempo_max_respuesta: Number
-  tiempo_max_resolucion: Number
+  id: number
+  tiempo_max_respuesta: number
+  tiempo_max_resolucion: number
   categorias: CategoriaModel[]
 }

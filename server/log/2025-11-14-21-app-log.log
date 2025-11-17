@@ -1,0 +1,160 @@
+2025-11-14 21:21:49.345 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 25,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:21:49.349 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 25,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:21:49.352 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 25,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:29:15.716 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 26,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:29:15.719 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 26,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:35:32.602 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 27,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:35:32.611 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 27,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.
+2025-11-14 21:35:32.614 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.categoriaEtiqueta.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\categoriaetiquetaController.ts:21:65
+
+  18 try {
+  19   const body = request.body;
+  20 
+→ 21   const newVideojuego = await this.prisma.categoriaEtiqueta.create({
+         data: {
+           id_categoria: 27,
+           id_etiqueta: undefined,
+       +   categoria: {
+       +     create: CategoriaCreateWithoutCategoriaEtiquetaInput | CategoriaUncheckedCreateWithoutCategoriaEtiquetaInput,
+       +     connectOrCreate: CategoriaCreateOrConnectWithoutCategoriaEtiquetaInput,
+       +     connect: CategoriaWhereUniqueInput
+       +   }
+         }
+       })
+
+Argument `categoria` is missing.

@@ -1,0 +1,19 @@
+2025-11-16 11:02:26.356 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:03:06.421 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:03:09.348 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:03:26.278 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:04:31.263 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:04:46.495 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'id_usuario')
+2025-11-16 11:07:12.569 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'nombre')
+2025-11-16 11:13:16.506 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'nombre')
+2025-11-16 11:13:21.454 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'nombre')
+2025-11-16 11:21:05.284 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:59:52
+
+  56 try {
+  57   const body = request.body;
+  58 
+→ 59   const newUsuario = await this.prisma.usuario.create(
+Unique constraint failed on the constraint: `Usuario_correo_key`
+2025-11-16 11:23:33.968 error: 	USER--Se produjo un error interno del servidor Unexpected token '1', "10" is not valid JSON

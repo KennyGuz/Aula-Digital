@@ -9,6 +9,8 @@ import { historialestickets } from './seeds/historialtickets';
 import { etiquetas } from './seeds/etiquetas';
 import { categoriasetiquetas } from './seeds/categoriasetiquetas';
 import { categoriasespecialidades } from './seeds/categoriasespecialidades';
+import { valoraciones } from './seeds/valoraciones';
+import { tecnicoespecialidades } from './seeds/tecnicoespecialidades';
 
 const prisma = new PrismaClient();
 const main = async () => {
@@ -57,8 +59,6 @@ const main = async () => {
         await prisma.reglaAutotriage.createMany({
             data: reglasautotriages
         })
-
-
 
         //Tickets 
 
@@ -147,6 +147,16 @@ const main = async () => {
                 }
             }
         )
+
+        //Valoraciones
+        await prisma.valoracion.createMany({
+            data: valoraciones
+        })
+
+        //Tecnico Especialidad
+        await prisma.tecnicoEspecialidad.createMany({
+            data: tecnicoespecialidades
+        })
 
     } catch (error) {
         throw error;

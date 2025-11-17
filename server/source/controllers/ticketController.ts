@@ -12,10 +12,10 @@ export class TicketController {
       include: {
         solicitante: true,
         asignaciones: true,
-        categoria: true
-      }
+        categoria: true,
+      },
     });
-    
+
     response.json(plataformas);
   };
   getById = async (
@@ -28,12 +28,42 @@ export class TicketController {
       where: {
         id: id,
       },
-      include:{
+      include: {
         solicitante: true,
         asignaciones: true,
-        categoria: true
-      }
+        categoria: true,
+        valoracion: true,
+        historial_tickets: {
+          include: {
+            ticket: true,
+          },
+        },
+      },
     });
     response.json(plataforma);
+  };
+
+  create = async (request: Request, response: Response, next: NextFunction) => {
+    try {
+      const body = request.body;
+
+      const newTicket = await this.prisma.ticket.create({
+        data: {
+          titulo: body.titulo,
+          descripcion: body.descripcion,
+          fecha_creacion: new Date(),
+          estado: body.estado || "Pendiente",
+          prioridad: body.prioridad,
+          id_solicitante: body.id_solicitante,
+          id_categoria: body.id_categoria,
+          fecha_cierre: body.fecha_cierre || null,
+        },
+      });
+
+      response.status(201).json(newTicket);
+    } catch (error) {
+      console.error("Error creando ticket:", error);
+      next(error);
+    }
   };
 }

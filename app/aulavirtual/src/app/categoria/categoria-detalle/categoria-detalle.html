@@ -1,4 +1,5 @@
 <!-- categoria-detalle.component.html -->
+
 <div class="detail-container">
   <div class="header-card">
     <div>
@@ -10,8 +11,10 @@
       <div><strong>SLA respuesta:</strong></div>
       <div class="sla-value">{{ datos()?.acuerdo_nivel_servicio?.tiempo_max_respuesta }}</div>
 
-      <div style="margin-top:8px;"><strong>SLA resolución:</strong></div>
-      <div class="sla-value">{{ datos()?.acuerdo_nivel_servicio?.tiempo_max_resolucion || 'N/A' }}</div>
+      <div style="margin-top: 8px"><strong>SLA resolución:</strong></div>
+      <div class="sla-value">
+        {{ datos()?.acuerdo_nivel_servicio?.tiempo_max_resolucion || 'N/A' }}
+      </div>
     </div>
   </div>
 
@@ -19,38 +22,51 @@
     <section class="card">
       <h3>Etiquetas</h3>
       <div class="tags">
-        <span class="tag" *ngFor="let e of datos()?.categoriaEtiqueta">{{ datos()?.nombre }}</span>
-        <div *ngIf="!datos()?.categoriaEtiqueta?.length" class="muted">Sin etiquetas asignadas.</div>
+        @for(etiquta of datos()?.categoriaEtiqueta; track etiquta.id_etiqueta){
+        <div class="tags">
+          <span class="tag">{{ etiquta.etiqueta.nombre }}</span>
+        </div>
+        }
       </div>
     </section>
 
-<section class="card">
-  <h3>Especialidades</h3>
+    <section class="card">
+      <h3>Especialidades</h3>
 
-  <div class="tags" *ngIf="datos()?.categoriaEspecialidad?.length; else noEsp">
-    <span class="tag" *ngFor="let esp of datos()?.categoriaEspecialidad">
-      {{ esp?.especialidad?.nombre }}
-    </span>
-  </div>
-
-  <ng-template #noEsp>
-    <div class="muted">Sin especialidades asignadas.</div>
-  </ng-template>
-</section>
-
-
-  <section class="card">
-    <h3>Tickets relacionados</h3>
-    <div class="related-list">
-      <div class="rel-item" *ngFor="let t of datos()?.tickets | slice:0:8">
-        <div class="rel-left">#{{ t.id }} • {{ t.titulo }}</div>
-        <div class="rel-right">
-          <span class="estado">{{ t.estado }}</span>
-          <a [routerLink]="['/ticket', t.id]" (click)="['/ticket', t.id]" class="link">Ver</a>
-        </div>
+      <div class="tags">
+        @for (item of datos()?.categoriaEspecialidad; track item.id_especialidad) {
+        <span class="tag">
+          {{ item?.especialidad?.nombre }}
+        </span>
+        }
       </div>
 
-      <div *ngIf="!datos()?.tickets?.length" class="muted">No hay tickets para esta categoría.</div>
-    </div>
-  </section>
+      <ng-template #noEsp>
+        <div class="muted">Sin especialidades asignadas.</div>
+      </ng-template>
+    </section>
+
+    <section class="card">
+      <h3>Tickets relacionados</h3>
+      <div class="related-list">
+        
+          @if(datos()?.tickets?.length != 0) { 
+            @for(item of datos()?.tickets; track item.id){
+              <div class="rel-item">
+          <div class="rel-left">#{{ item.id }} • {{ item.titulo }}</div>
+          <div class="rel-right">
+            <span class="estado">{{ item.estado }}</span>
+            <a [routerLink]="['/ticket', item.id]" (click)="(['/ticket', item.id])" class="link"
+              >Ver</a
+            >
+          </div>
+          </div>
+          } 
+          } @else {
+          <div class="muted">No hay tickets relacionados.</div>
+          }
+        
+      </div>
+    </section>
+  </div>
 </div>

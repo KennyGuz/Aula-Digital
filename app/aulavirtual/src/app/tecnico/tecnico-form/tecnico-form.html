@@ -1,0 +1,84 @@
+<form [formGroup]="usuarioForm" (ngSubmit)="submitUsuario()" novalidate >
+    <input type="hidden" formControlName="id">
+
+    <div>
+    <mat-form-field class="full-width" floatLabel="auto">
+        <mat-label>Nombre Usuario</mat-label>
+        <input matInput formControlName="nombre" placeholder="Nombre" />
+        @if (usuarioForm.controls['nombre'].invalid && usuarioForm.controls['nombre'].touched) {
+        <mat-error>
+            @if (usuarioForm.controls['nombre'].errors?.['required']) { El nombre es obligatorio }
+            @if (usuarioForm.controls['nombre'].errors?.['minlength']) { El nombre debe tener al
+            menos 2 caracteres }
+        </mat-error>
+        }
+    </mat-form-field>
+</div>
+
+<div>
+    <mat-form-field class="full-width" floatLabel="auto">
+        <mat-label>Correo</mat-label>
+        <input matInput formControlName="correo" placeholder="Correo" />
+        @if (usuarioForm.controls['correo'].invalid && usuarioForm.controls['correo'].touched) {
+        <mat-error>
+            @if (usuarioForm.controls['correo'].errors?.['required']) { El correo es obligatorio }
+            @if (usuarioForm.controls['correo'].errors?.['minlength']) { El correo debe tener al
+            menos 2 caracteres }
+        </mat-error>
+        }
+    </mat-form-field>
+</div>
+
+<div>
+    <mat-form-field class="full-width" floatLabel="auto">
+        <mat-label>Contrasena</mat-label>
+        <input matInput formControlName="contrasena_encriptada" placeholder="Contrasena Encriptada" />
+        @if (usuarioForm.controls['contrasena_encriptada'].invalid &&
+        usuarioForm.controls['contrasena_encriptada'].touched) {
+        <mat-error>
+            @if (usuarioForm.controls['contrasena_encriptada'].errors?.['required']) { El nombre es obligatorio }
+            @if (usuarioForm.controls['contrasena_encriptada'].errors?.['minlength']) { El nombre debe tener al
+            menos 2 caracteres }
+        </mat-error>
+        }
+    </mat-form-field>
+</div>
+
+<div>
+    <mat-form-field class="full-width" floatLabel="auto">
+        <mat-label>Rol</mat-label>
+        <mat-select formControlName="rol" placeholder="Seleccione un rol">
+            <mat-option value="Administrador">Administrador</mat-option>
+            <mat-option value="Tecnico">Técnico</mat-option>
+            <mat-option value="Usuario">Usuario</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>
+
+    <div class="row">
+      <div class="col">
+        <mat-form-field class="full-width" floatLabel="auto">
+          <mat-label>Especialidades</mat-label>
+          <mat-select placeholder="Especialidades" formControlName="especialidades" multiple>
+            @for (item of especialidadesList(); track item.id) {
+            <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+<div>
+    <mat-form-field class="full-width" floatLabel="auto">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado_disponibilidad" placeholder="Selecciona un estado">
+            <mat-option value="Disponible">Disponible</mat-option>
+            <mat-option value="No Disponible">No Disponible</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>
+<button matButton class="btn-primary" type="submit">Guardar</button>
+
+</form>
+
+

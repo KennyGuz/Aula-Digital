@@ -73,3 +73,34 @@
 .assign-right { display:flex; gap:12px; align-items:center; }
 .state { padding:6px 10px; border-radius:999px; background:#fff3d9; color:#8b5a00; font-weight:700; font-size:0.85rem; }
 .link { text-decoration:none; color:#1467c6; font-weight:600; }
+.especialidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.especialidad {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: .3rem .7rem;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.especialidades-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding-left: 0.5rem;
+}
+
+.especialidad-item {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: .4rem .7rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: fit-content;
+  font-weight: 500;
+  border-left: 4px solid #1a73e8;
+}

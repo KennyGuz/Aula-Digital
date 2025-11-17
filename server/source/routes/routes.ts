@@ -9,6 +9,8 @@ import { AsignacionRoutes } from "./asignacion.routes";
 import { CategoriaEtiquetaRoutes } from "./categoriaetiqueta.routes";
 import { EtiquetaRoutes } from "./etiqueta.routes";
 import { CategoriaEspecialidadRoutes } from "./categoriaespecialidad.routes";
+import { ValoracionRoutes } from "./valoracion.routes";
+import { TecnicoEspecialidadRoutes } from "./tecnicoespecialidad.routes";
 
 
 export class AppRoutes {
@@ -25,6 +27,8 @@ export class AppRoutes {
     router.use("/categoriaetiqueta", CategoriaEtiquetaRoutes.routes);
     router.use("/etiqueta", EtiquetaRoutes.routes);
     router.use("/categoriaespecialidad", CategoriaEspecialidadRoutes.routes);
+    router.use("/valoracion", ValoracionRoutes.routes);
+    router.use("/tecnicoespecialidad", TecnicoEspecialidadRoutes.routes);
     return router;
   }
 }

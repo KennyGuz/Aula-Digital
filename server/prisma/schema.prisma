@@ -50,6 +50,7 @@ model Tecnico {
 
 // Modelo TecnicoEspecialidad (N:M entre Tecnico y Especialidad)
 model TecnicoEspecialidad {
+  
   id_tecnico           Int
   id_especialidad      Int
   tecnico              Tecnico              @relation("TecnicoEspecialidad", fields: [id_tecnico], references: [id_usuario], onDelete: Cascade)
