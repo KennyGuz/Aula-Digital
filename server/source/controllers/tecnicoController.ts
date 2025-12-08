@@ -5,7 +5,20 @@ export class TecnicoController {
   prisma = new PrismaClient();
 
   get = async (request: Request, response: Response, next: NextFunction) => {
-    const plataformas = await this.prisma.tecnico.findMany();
+    const plataformas = await this.prisma.tecnico.findMany({
+      include: {
+        tecnicoEspecialidad: {
+          include: {
+            especialidad: {
+              include: {
+                categoriaEspecialidad: true,
+              },
+            },
+          },
+        },
+        usuario: true,
+      },
+    });
     response.json(plataformas);
   };
   getByIdUsuario = async (
@@ -42,20 +55,20 @@ export class TecnicoController {
         },
       });
 
-      return response.status(201).json(newTecnico); 
+      return response.status(201).json(newTecnico);
     } catch (error) {
       console.error("Error creando técnico:", error);
       next(error);
     }
   };
 
-    update = async (req: Request, res: Response, next: NextFunction) => {
+  update = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const id = parseInt(req.params.id);
       const tecnico = await this.prisma.tecnico.upsert({
         where: { id_usuario: id },
         create: { id_usuario: id },
-        update: {}
+        update: {},
       });
       return res.json(tecnico);
     } catch (error) {
@@ -63,5 +76,4 @@ export class TecnicoController {
       next(error);
     }
   };
-
 }

@@ -1,0 +1,48 @@
+<div class="notificaciones-container">
+
+  <h2>📩 Notificaciones</h2>
+
+  @if (datos().length === 0) {
+    <div class="mensaje-vacio">
+      No hay notificaciones registradas.
+    </div>
+  } @else {
+
+    <table class="tabla-notificaciones">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tipo</th>
+          <th>Mensaje</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (n of datos(); track n.id) {
+          <tr [class.no-leida]="n.estado === 'No Leida'">
+            <td>{{ n.id }}</td>
+            <td>{{ n.tipo }}</td>
+            <td>{{ n.mensaje }}</td>
+            <td>
+              <span 
+                [class.leida]="n.estado === 'leida'"
+                [class.no-leida-text]="n.estado === 'No Leida'">
+                {{ n.estado }}
+              </span>
+            </td>
+            <td>{{ n.fecha | date:'short' }}</td>
+            <td>
+              <button (click)="detalle(n.id)">Ver</button>
+
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  }
+
+</div>

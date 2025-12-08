@@ -105,3 +105,46 @@
   text-align: center;
   color: #666;
 }
+
+.create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  background: linear-gradient(135deg, #4b9bf5, #0066cc);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.create-btn .icon {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background 0.25s ease;
+}
+
+.create-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 102, 204, 0.4);
+}
+
+.create-btn:hover .icon {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.create-btn:active {
+  transform: scale(0.96);
+}

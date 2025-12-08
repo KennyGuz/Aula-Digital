@@ -10,6 +10,7 @@ import { MatSelect, MatOption, MatSelectModule } from "@angular/material/select"
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatAnchor } from "@angular/material/button";
+import { MatCard } from '@angular/material/card';
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { MatAnchor } from "@angular/material/button";
     MatFormFieldModule,
     MatInputModule,
     MatFormField,
+    MatCard,
     MatLabel,
     MatError,
     MatSelect,

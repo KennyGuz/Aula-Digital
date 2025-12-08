@@ -14,7 +14,7 @@ export const historialestickets = [
     //Historial Ticket 1
     {
         id_ticket: 1,
-        estado: "Estado 1",
+        estado: "Asignado",
         fecha_cambio: new Date("09/20/2025"),
         id_responsable: 2,
         observaciones: "Observacion 1"
@@ -26,7 +26,7 @@ export const historialestickets = [
         estado: "Estado 2",
         fecha_cambio: new Date("09/20/2025"),
         id_responsable: 3,
-        observaciones: "Observacion 2"
+        observaciones: "Resuelto"
     },
 
     //Historial Ticket 3
@@ -35,6 +35,6 @@ export const historialestickets = [
         estado: "Estado 3",
         fecha_cambio: new Date("09/20/2025"),
         id_responsable: 6,
-        observaciones: "Observacion 3"
+        observaciones: "Asignado"
     }
 ]

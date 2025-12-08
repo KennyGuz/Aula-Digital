@@ -1,84 +1,81 @@
-<form [formGroup]="usuarioForm" (ngSubmit)="submitUsuario()" novalidate >
+<form [formGroup]="usuarioForm" (ngSubmit)="submitUsuario()" novalidate>
+  <mat-card class="usuario-form-card">
+
+    <h2 class="form-title">{{titleForm}}</h2>
+
     <input type="hidden" formControlName="id">
 
-    <div>
-    <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Nombre Usuario</mat-label>
-        <input matInput formControlName="nombre" placeholder="Nombre" />
-        @if (usuarioForm.controls['nombre'].invalid && usuarioForm.controls['nombre'].touched) {
+    <!-- Nombre -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre Usuario</mat-label>
+      <input matInput formControlName="nombre" placeholder="Nombre del usuario" />
+      @if (usuarioForm.controls['nombre'].invalid && usuarioForm.controls['nombre'].touched) {
         <mat-error>
-            @if (usuarioForm.controls['nombre'].errors?.['required']) { El nombre es obligatorio }
-            @if (usuarioForm.controls['nombre'].errors?.['minlength']) { El nombre debe tener al
-            menos 2 caracteres }
+          @if (usuarioForm.controls['nombre'].errors?.['required']) { El nombre es obligatorio }
+          @if (usuarioForm.controls['nombre'].errors?.['minlength']) { Mínimo 2 caracteres }
         </mat-error>
-        }
+      }
     </mat-form-field>
-</div>
 
-<div>
-    <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Correo</mat-label>
-        <input matInput formControlName="correo" placeholder="Correo" />
-        @if (usuarioForm.controls['correo'].invalid && usuarioForm.controls['correo'].touched) {
+    <!-- correo -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>correo</mat-label>
+      <input matInput formControlName="correo" placeholder="usuario@correo.com" />
+      @if (usuarioForm.controls['correo'].invalid && usuarioForm.controls['correo'].touched) {
         <mat-error>
-            @if (usuarioForm.controls['correo'].errors?.['required']) { El correo es obligatorio }
-            @if (usuarioForm.controls['correo'].errors?.['minlength']) { El correo debe tener al
-            menos 2 caracteres }
+          @if (usuarioForm.controls['correo'].errors?.['required']) { El correo es obligatorio }
+          @if (usuarioForm.controls['correo'].errors?.['correo']) { Debe ingresar un correo válido }
         </mat-error>
-        }
+      }
     </mat-form-field>
-</div>
 
-<div>
-    <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Contrasena</mat-label>
-        <input matInput formControlName="contrasena_encriptada" placeholder="Contrasena Encriptada" />
-        @if (usuarioForm.controls['contrasena_encriptada'].invalid &&
-        usuarioForm.controls['contrasena_encriptada'].touched) {
+    <!-- Contraseña -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Contraseña</mat-label>
+      <input matInput type="contrasena_encriptada" formControlName="contrasena_encriptada" placeholder="Contraseña" />
+      @if (usuarioForm.controls['contrasena_encriptada'].invalid && usuarioForm.controls['contrasena_encriptada'].touched) {
         <mat-error>
-            @if (usuarioForm.controls['contrasena_encriptada'].errors?.['required']) { El nombre es obligatorio }
-            @if (usuarioForm.controls['contrasena_encriptada'].errors?.['minlength']) { El nombre debe tener al
-            menos 2 caracteres }
+          @if (usuarioForm.controls['contrasena_encriptada'].errors?.['required']) { La contraseña es obligatoria }
+          @if (usuarioForm.controls['contrasena_encriptada'].errors?.['minlength']) { Mínimo 2 caracteres }
         </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Rol -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Rol</mat-label>
+      <mat-select formControlName="rol">
+        <mat-option value="Administrador">Administrador</mat-option>
+        <mat-option value="Tecnico">Técnico</mat-option>
+        <mat-option value="Usuario">Usuario</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Especialidades -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Especialidades</mat-label>
+      <mat-select formControlName="especialidades" multiple>
+        @for (item of especialidadesList(); track item.id) {
+          <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
         }
+      </mat-select>
     </mat-form-field>
-</div>
 
-<div>
-    <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Rol</mat-label>
-        <mat-select formControlName="rol" placeholder="Seleccione un rol">
-            <mat-option value="Administrador">Administrador</mat-option>
-            <mat-option value="Tecnico">Técnico</mat-option>
-            <mat-option value="Usuario">Usuario</mat-option>
-        </mat-select>
+    <!-- Estado -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado_disponibilidad">
+        <mat-option value="Disponible">Disponible</mat-option>
+        <mat-option value="No Disponible">No Disponible</mat-option>
+      </mat-select>
     </mat-form-field>
-</div>
 
-    <div class="row">
-      <div class="col">
-        <mat-form-field class="full-width" floatLabel="auto">
-          <mat-label>Especialidades</mat-label>
-          <mat-select placeholder="Especialidades" formControlName="especialidades" multiple>
-            @for (item of especialidadesList(); track item.id) {
-            <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </div>
+    <!-- Botón -->
+    <div class="btn-container">
+      <button mat-raised-button color="primary" class="btn-submit" type="submit">
+        Guardar Usuario
+      </button>
     </div>
 
-<div>
-    <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Estado</mat-label>
-        <mat-select formControlName="estado_disponibilidad" placeholder="Selecciona un estado">
-            <mat-option value="Disponible">Disponible</mat-option>
-            <mat-option value="No Disponible">No Disponible</mat-option>
-        </mat-select>
-    </mat-form-field>
-</div>
-<button matButton class="btn-primary" type="submit">Guardar</button>
-
+  </mat-card>
 </form>
-
-

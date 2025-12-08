@@ -1,44 +1,45 @@
-<div class="asignaciones-container">
-  <h2 class="titulo-seccion">Listado de Asignaciones</h2>
+<div class="tablero-semanal">
+  <h2 class="titulo-seccion">Agenda Semanal de Asignaciones</h2>
 
-  <!-- Si hay asignaciones -->
-  <div *ngIf="datos().length > 0; else sinAsignaciones">
-    <div class="asignacion-card" *ngFor="let a of datos()" [ngClass]="a.ticket.estado">
-      
-      <div class="asignacion-header">
-        <div class="id">#{{ a.id_ticket }}</div>
-        <h3 class="titulo">{{ a.ticket?.titulo }}</h3>
-      </div>
+  <div class="semana-grid">
+    @for (dia of ['lunes','martes','miércoles','jueves','viernes','sábado','domingo']; track dia) {
 
-      <div class="asignacion-body">
-        <p class="descripcion">{{ a.ticket?.descripcion }}</p>
+    <div class="dia">
+      <h3 class="dia-titulo">{{ dia | titlecase }}</h3>
 
-        <div class="detalles">
-          <div><strong>Estado:</strong> {{ a.ticket?.estado }}</div>
-          <div><strong>Prioridad:</strong> {{ a.ticket?.prioridad }}</div>
-          <div><strong>Fecha asignación:</strong> {{ a.fecha_asignacion | date: 'dd/MM/yyyy' }}</div>
+      @for (a of semana()[dia]; track a.id_ticket) {
+
+      <div class="card" [ngClass]="a.ticket.estado">
+        <h4>#{{ a.id_ticket }} - {{ a.ticket?.titulo }}</h4>
+
+        <p>{{ a.ticket?.descripcion }}</p>
+
+        <div class="info">
+          <span><b>Estado:</b> {{ a.ticket?.estado }}</span>
+          <span><b>Prioridad:</b> {{ a.ticket?.prioridad }}</span>
         </div>
 
-        <div class="extra">
-          <div><strong>Método:</strong> {{ a.metodo }}</div>
-          <div><strong>Regla:</strong> {{ a.regla_autotriage?.nombre }}</div>
-          <div><strong>Técnico:</strong> ID {{ a.tecnico?.id_usuario }} ({{a.tecnico?.usuario?.nombre}})</div>
+        <div class="info">
+          <span><b>Fecha:</b> {{ a.fecha_asignacion | date : 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="acciones">
+            <a [routerLink]="['/asignacion', a.id]">Ver</a>
+          
+          @if (a.ticket.estado !== 'Resuelto' && a.ticket.estado !== 'Cancelado' && a.ticket.estado !== 'En Proceso') {
+          <button (click)="cambiarEstado(a)">Procesar</button>
+          }
+          @if (a.ticket.estado === 'Resuelto') {
+          <button class="btn-cerrar" (click)="cerrarTicket(a)">Cancelar</button>
+          }
         </div>
       </div>
 
-      <div class="asignacion-footer">
-        <a [routerLink]="['/tickets', a.id_ticket]" class="btn-detalle">Ver Detalle</a>
-        <button class="btn-secundario">Cambiar Estado</button>
-        <button class="btn-secundario">Comentar</button>
-      </div>
+      } @if (semana()[dia].length === 0) {
+      <div class="vacio">Sin asignaciones</div>
+      }
     </div>
+
+    }
   </div>
-
-  <!-- Si no hay datos -->
-  <ng-template #sinAsignaciones>
-    <div class="no-data">
-      <h3>No hay asignaciones registradas</h3>
-      <p>Cuando existan asignaciones, aparecerán en esta lista.</p>
-    </div>
-  </ng-template>
 </div>

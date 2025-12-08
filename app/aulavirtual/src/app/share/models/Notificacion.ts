@@ -1,10 +1,10 @@
 import { UsuarioModel } from "./UsuarioModel"
 
 export interface NotificacionModel {
-  id: Number
+  id: number
   tipo: string
-  id_remitente: Number
-  id_destinatario: Number
+  id_remitente: number
+  id_destinatario: number
   fecha: Date
   estado: string
   mensaje: string

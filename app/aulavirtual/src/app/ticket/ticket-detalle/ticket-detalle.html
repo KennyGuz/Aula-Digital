@@ -1,115 +1,72 @@
 <div class="ticket-detail-container">
-  <!-- Header -->
-  <div class="ticket-header-card">
+  <!-- ENCABEZADO DEL TICKET -->
+  <div class="ticket-header">
     <div class="left">
       <h2>{{ datos()?.titulo }}</h2>
+
       <div class="badges">
         <span class="badge estado {{ datos()?.estado }}">
           {{ datos()?.estado }}
         </span>
+
         <span class="badge prioridad prioridad-{{ datos()?.prioridad }}">
           Prioridad: {{ datos()?.prioridad }}
         </span>
       </div>
     </div>
+
     <div class="right">
-      <div class="info-item"><strong>Solicitante:</strong> {{ datos()?.solicitante?.nombre }}</div>
-      <div class="info-item"><strong>Categoría:</strong> {{ datos()?.categoria?.nombre }}</div>
-      <div class="info-item">
-        <strong>Fecha creación:</strong> {{ datos()?.fecha_creacion | date : 'dd/MM/yyyy' }}
-      </div>
-      <div class="info-item" *ngIf="datos()?.fecha_cierre">
-        <strong>Fecha cierre:</strong> {{ datos()?.fecha_cierre | date : 'dd/MM/yyyy' }}
-      </div>
+      <p><strong>Solicitante:</strong> {{ datos()?.solicitante?.nombre }}</p>
+      <p><strong>Categoría:</strong> {{ datos()?.categoria?.nombre }}</p>
+      <p>
+        <strong>Fecha creación:</strong>
+        {{ datos()?.fecha_creacion | date : 'dd/MM/yyyy' }}
+      </p>
+
+      @if (datos()?.fecha_cierre) {
+      <p>
+        <strong>Fecha cierre:</strong>
+        {{ datos()?.fecha_cierre | date : 'dd/MM/yyyy' }}
+      </p>
+      }
     </div>
   </div>
 
-  <!-- Descripción -->
+  <!-- DESCRIPCIÓN -->
   <div class="section">
     <h3>Descripción del Ticket</h3>
-    <p class="descripcion">{{ datos()?.descripcion }}</p>
+    <p class="descripcion">
+      {{ datos()?.descripcion }}
+    </p>
   </div>
+
+  <!-- ASIGNACIONES -->
   <div class="section">
-    <!-- Asignaciones -->
     <h3>Asignaciones</h3>
-    @if(datos()?.asignaciones?.length !== 0){
-      @for(asignaciones of datos()?.asignaciones; track asignaciones.id) {
-      <div class="asignaciones-list">
-        <div class="asignacion-card">
-          <div class="row">
-            <p>
-              <strong>Fecha asignación:</strong>
-              {{ asignaciones.fecha_asignacion | date : 'dd/MM/yyyy' }}
-            </p>
-          </div>
-          <div class="row">
-            <p><strong>Método:</strong> {{ asignaciones.metodo }}</p>
-          </div>
-          <div class="row">
-            <p><strong>Justificación:</strong> {{ asignaciones.justificacion }}</p>
-          </div>
-          <div class="row">
-            <p><strong>ID Técnico:</strong> {{ asignaciones.id_tecnico }}</p>
-          </div>
-        </div>
-      </div>
-      }
-    }@else{
-      <p>No se ah asignado este ticket aun</p>
-    }
-    
-  </div>
-  <div class="section">
-    <h3>Valoracion</h3>
-    @if(datos()?.valoracion != null){
-      <div class="valoracion-box">
-      
-      <div class="Valoracion">
-        <strong>Puntaje:</strong> {{estrellas()}}
-      </div>
-      <div>
-        <strong>Comentario:</strong> {{ datos()?.valoracion?.comentario }}
-      </div>
-      <div>
-        <strong>Fecha:</strong> {{ datos()?.valoracion?.fecha | date : 'dd/MM/yyyy' }}
-      </div>
+
+    @if (datos()?.asignaciones?.length != 0) { @for (asignacion of datos()?.asignaciones; track
+    asignacion.id) {
+    <div class="asignacion-item">
+      <p>
+        <strong>Fecha asignación:</strong>
+        {{ asignacion.fecha_asignacion | date : 'dd/MM/yyyy' }}
+      </p>
+
+      <p><strong>Método:</strong> {{ asignacion.metodo }}</p>
+      <p><strong>Justificación:</strong> {{ asignacion.justificacion }}</p>
+      <p><strong>ID Técnico:</strong> {{ asignacion.id_tecnico }}</p>
     </div>
-    }@else {
-      <p>No se ah valorado este ticket</p>
+    } } @else {
+    <p>No se ha asignado este ticket aún.</p>
     }
-    
   </div>
-
-  <div class="section">
-    <!-- Asignaciones -->
-    <h3>Historial Tickets</h3>
-
-    @if(datos()?.historial_tickets?.length !== 0){
-      @for(asignaciones of datos()?.asignaciones; track asignaciones.id) {
-      <div class="asignaciones-list">
-        <div class="asignacion-card">
-          <div class="row">
-            <p>
-              <strong>Fecha asignación:</strong>
-              {{ asignaciones.fecha_asignacion | date : 'dd/MM/yyyy' }}
-            </p>
-          </div>
-          <div class="row">
-            <p><strong>Método:</strong> {{ asignaciones.metodo }}</p>
-          </div>
-          <div class="row">
-            <p><strong>Justificación:</strong> {{ asignaciones.justificacion }}</p>
-          </div>
-          <div class="row">
-            <p><strong>ID Técnico:</strong> {{ asignaciones.id_tecnico }}</p>
-          </div>
-        </div>
-      </div>
-      }
-    }@else {
-      <p>No hay historial para cargar</p>
+  @if(datos()?.estado !== 'Pendiente'){
+  <div class="section acciones-ticket">
+    @if (datos()?.estado !== 'Resuelto') {
+    <button class="btn-resolver" (click)="resolverTicket()">Marcar como Resuelto</button>
+    } @else {
+    <p class="estado-resuelto">✅ Este ticket ya fue resuelto</p>
     }
-
   </div>
-
+  }
 </div>

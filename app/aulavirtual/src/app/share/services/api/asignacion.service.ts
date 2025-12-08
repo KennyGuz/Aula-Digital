@@ -15,4 +15,22 @@ export class AsignacionService extends BaseAPI<AsignacionModel> {
           httpClient,
           environment.endPointAsignacion);
       }
+
+    autoAssignAll() {
+    const http = (this as any).http;
+    return http.post(
+      `${this.urlAPI}/${environment.endPointAsignacion}/autotriage`,
+      {}
+    );
+  }
+
+  cambiarEstadoAsignacion(idAsignacion: number, estado: string) {
+    const http = (this as any).http;
+  return http.patch(
+    `${this.urlAPI}/asignacion/${idAsignacion}/estado`,
+    { estado }
+  );
+}
+
+      
 }

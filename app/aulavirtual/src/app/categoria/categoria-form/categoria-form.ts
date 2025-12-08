@@ -205,7 +205,7 @@ export class CategoriaForm implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (categoriaActualizada) => {
-            const id_categoria = formValue.id!; // id del form (asegurado)
+            const id_categoria = formValue.id!;
 
             // Primero borramos relaciones previas en backend y luego las recreamos
             this.categoriaEspecialidadService

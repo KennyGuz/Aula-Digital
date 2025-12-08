@@ -1,13 +1,14 @@
 <!-- categorias-listado.component.html -->
- <a [routerLink]="['/categoria/create']" class="create-btn">
+
+<div class="list-container">
+  <a [routerLink]="['/categoria/create']" class="create-btn">
   <span class="icon">+</span>
   Crear categoría
 </a>
-<div class="list-container">
   <h2 class="page-title">Listado de Categorías</h2>
     @if(datos().length > 0){
         @for (item of datos(); track item.id) {
-              <div class="cards-grid">
+              <div class="cards-grid" >
     <a [routerLink]="['/categoria', item.id]" (click)="['/categoria', item.id]" class="cat-card">
       <div class="cat-left">
         <div class="cat-icon">📂</div>
@@ -23,7 +24,10 @@
         <div class="tag-count">{{ item.categoriaEtiqueta.length }} etiquetas</div>
       </div>
     </a>
-    <a [routerLink]="['/categoria/update', item.id]" (click)="['/categoria/update', item.id]">Editar</a>
+    <div>
+      <button [routerLink]="['/categoria/update', item.id]" class="edit-btn" (click)="['/categoria/update', item.id]">Editar</button>
+    </div>
+    
   </div>
         }
 

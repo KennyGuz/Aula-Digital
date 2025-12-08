@@ -11,6 +11,10 @@ import { EtiquetaRoutes } from "./etiqueta.routes";
 import { CategoriaEspecialidadRoutes } from "./categoriaespecialidad.routes";
 import { ValoracionRoutes } from "./valoracion.routes";
 import { TecnicoEspecialidadRoutes } from "./tecnicoespecialidad.routes";
+import { ReglaAutotriageRoutes } from "./reglaautoritage.routes";
+import { ImagenTicketRoutes } from "./imagenticket.routes";
+import { NotificacionRoutes } from "./notificacion.routes";
+import { HistorialTicketRoutes } from "./historialticket.routes";
 
 
 export class AppRoutes {
@@ -29,6 +33,11 @@ export class AppRoutes {
     router.use("/categoriaespecialidad", CategoriaEspecialidadRoutes.routes);
     router.use("/valoracion", ValoracionRoutes.routes);
     router.use("/tecnicoespecialidad", TecnicoEspecialidadRoutes.routes);
+    router.use("/reglaautoritage", ReglaAutotriageRoutes.routes);
+    router.use("/imagenticket", ImagenTicketRoutes.routes);
+    router.use("/notificacion", NotificacionRoutes.routes);
+    router.use("/historialticket", HistorialTicketRoutes.routes);
+
     return router;
   }
 }

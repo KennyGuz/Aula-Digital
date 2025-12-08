@@ -10,6 +10,9 @@ export class TicketRoutes {
         router.get('/',controller.get);
         router.get("/:id", controller.getById);
         router.post('/', controller.create);
+        router.patch('/:id/resolver', controller.resolverTicket.bind(controller));
+        
+
         return router
     }
 

@@ -1,0 +1,95 @@
+@if (datos()) {
+  <div class="detalle-container">
+
+    <!-- ENCABEZADO -->
+    <div class="detalle-header">
+      <h2>
+        <mat-icon>assignment</mat-icon>
+        Detalle del Historial
+      </h2>
+
+      <button mat-stroked-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Volver
+      </button>
+    </div>
+
+    <!-- ESTADO PRINCIPAL -->
+    <mat-card class="estado-card" [ngClass]="datos()!.estado">
+      <div class="estado-icono">
+        <mat-icon>
+          {{ datos()!.estado === 'Asignado' ? 'person_add' :
+             datos()!.estado === 'Cerrado' ? 'check_circle' :
+             'schedule' }}
+        </mat-icon>
+      </div>
+
+      <div class="estado-info">
+        <h3>Estado del Historial</h3>
+        <span class="badge">{{ datos()!.estado }}</span>
+
+        <p>
+          <mat-icon>calendar_today</mat-icon>
+          {{ datos()!.fecha_cambio | date: 'dd/MM/yyyy HH:mm' }}
+        </p>
+
+        <p>
+          <mat-icon>comment</mat-icon>
+          {{ datos()!.observaciones }}
+        </p>
+      </div>
+    </mat-card>
+
+    <!-- DATOS DEL TICKET -->
+    <mat-card class="seccion">
+      <h3>
+        <mat-icon>confirmation_number</mat-icon>
+        Información del Ticket
+      </h3>
+
+      <p><strong>ID:</strong> {{ datos()!.ticket.id }}</p>
+      <p><strong>Título:</strong> {{ datos()!.ticket.titulo }}</p>
+      <p><strong>Descripción:</strong> {{ datos()!.ticket.descripcion }}</p>
+
+      <div class="grid">
+        <p><strong>Estado:</strong> {{ datos()!.ticket.estado }}</p>
+        <p><strong>Prioridad:</strong> {{ datos()!.ticket.prioridad }}</p>
+        <p><strong>Solicitante:</strong> {{ datos()!.ticket.id_solicitante }}</p>
+        <p><strong>Categoría:</strong> {{ datos()!.ticket.id_categoria }}</p>
+
+        <p><strong>Fecha creación:</strong>
+          {{ datos()!.ticket.fecha_creacion | date:'dd/MM/yyyy' }}
+        </p>
+
+        <p><strong>Fecha cierre:</strong>
+          {{ datos()!.ticket.fecha_cierre 
+            ? (datos()!.ticket.fecha_cierre | date:'dd/MM/yyyy') 
+            : 'Pendiente' }}
+        </p>
+      </div>
+    </mat-card>
+
+    <!-- DATOS DEL RESPONSABLE -->
+    <mat-card class="seccion">
+      <h3>
+        <mat-icon>engineering</mat-icon>
+        Técnico Responsable
+      </h3>
+
+      <div class="grid">
+        <p><strong>Nombre:</strong> {{ datos()!.responsable.nombre }}</p>
+        <p><strong>Correo:</strong> {{ datos()!.responsable.correo }}</p>
+        <p><strong>Rol:</strong> {{ datos()!.responsable.rol }}</p>
+        <p><strong>Carga de trabajo:</strong> {{ datos()!.responsable.carga_trabajo }}</p>
+        <p><strong>Disponibilidad:</strong> {{ datos()!.responsable.estado_disponibilidad }}</p>
+
+      </div>
+    </mat-card>
+
+  </div>
+} @else {
+  <div class="sin-datos">
+    
+    <p>Cargando detalle del historial...</p>
+  </div>
+}

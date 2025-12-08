@@ -1,0 +1,56 @@
+<h2>Asignación Manual</h2>
+
+<form [formGroup]="asignacionForm" (ngSubmit)="submitAsignacion()" novalidate>
+
+  <!-- SELECT TICKETS -->
+  <label>Ticket </label><br>
+
+  <select formControlName="id_ticket">
+    <option value="">-- Seleccione un ticket --</option>
+
+    @for (t of ticketList(); track t.id) {
+      <option [value]="t.id">
+        #{{ t.id }} - {{ t.titulo }} 
+      </option>
+    }
+  </select>
+
+  <br><br>
+
+  <!-- SELECT TÉCNICOS -->
+  <label>Técnico disponible</label><br>
+
+  <select formControlName="id_tecnico">
+    <option value="">-- Seleccione un técnico --</option>
+
+    @for (tec of tecnicoList(); track tec.id_usuario) {
+      <option [value]="tec.id_usuario">
+        {{ tec.usuario?.nombre }}
+      </option>
+    }
+  </select>
+
+  <br><br>
+
+  <!-- FECHA -->
+  <label>Fecha asignación</label><br>
+  <input type="date" formControlName="fecha_asignacion">
+
+  <br><br>
+
+  <!-- JUSTIFICACIÓN -->
+  <label>Justificación</label><br>
+  <textarea formControlName="justificacion"></textarea>
+
+  <br><br>
+
+  <!-- VALIDACIÓN CON @if -->
+  @if (asignacionForm.invalid) {
+    <p style="color:red">Complete todos los campos obligatorios</p>
+  }
+
+  <button type="submit" [disabled]="asignacionForm.invalid">
+    Guardar Asignación
+  </button>
+
+</form>

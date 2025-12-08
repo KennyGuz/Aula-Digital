@@ -1,0 +1,52 @@
+@if (!cargando && asignacion) {
+
+  <div class="detalle-container">
+
+    <h2 class="titulo">Detalle de Asignación #{{ asignacion.id }}</h2>
+
+    <!-- TICKET -->
+    <div class="card">
+      <h3>📄 Información del Ticket</h3>
+      <p><b>ID:</b> {{ asignacion.ticket.id }}</p>
+      <p><b>Título:</b> {{ asignacion.ticket.titulo }}</p>
+      <p><b>Descripción:</b> {{ asignacion.ticket.descripcion }}</p>
+
+      <p>
+        <b>Estado:</b>
+        <span class="estado" [ngClass]="asignacion.ticket.estado">
+          {{ asignacion.ticket.estado }}
+        </span>
+      </p>
+
+      <p><b>Prioridad:</b> {{ asignacion.ticket.prioridad }}</p>
+      <p><b>Fecha creación:</b> {{ asignacion.ticket.fecha_creacion | date:'dd/MM/yyyy' }}</p>
+    </div>
+
+    <!-- TÉCNICO -->
+    <div class="card">
+      <h3>👨‍🔧 Técnico Asignado</h3>
+      <p><b>Nombre:</b> {{ asignacion.tecnico.usuario.nombre }}</p>
+      <p><b>Correo:</b> {{ asignacion.tecnico.usuario.correo }}</p>
+      <p><b>Rol:</b> {{ asignacion.tecnico.usuario.rol }}</p>
+      <p><b>Carga de trabajo:</b> {{ asignacion.tecnico.usuario.carga_trabajo }}</p>
+      <p><b>Disponibilidad:</b> {{ asignacion.tecnico.usuario.estado_disponibilidad }}</p>
+    </div>
+
+    <!-- ASIGNACIÓN -->
+    <div class="card">
+      <h3>📌 Datos de la Asignación</h3>
+      <p><b>Fecha de asignación:</b> {{ asignacion.fecha_asignacion | date:'dd/MM/yyyy' }}</p>
+      <p><b>Método:</b> {{ asignacion.metodo }}</p>
+      <p><b>Justificación:</b> {{ asignacion.justificacion }}</p>
+    </div>
+
+
+  </div>
+
+}
+
+@if (cargando) {
+  <div class="loading">
+    Cargando detalle...
+  </div>
+}

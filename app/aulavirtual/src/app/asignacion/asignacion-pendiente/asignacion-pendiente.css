@@ -1,0 +1,72 @@
+.tablero-semanal {
+  padding: 20px;
+}
+
+.semana-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+
+.dia {
+  background: #f4f6f9;
+  padding: 10px;
+  border-radius: 12px;
+  min-height: 350px;
+}
+
+.dia-titulo {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  font-size: 13px;
+}
+
+.card h4 {
+  margin-bottom: 6px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.acciones button {
+  font-size: 11px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.vacio {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 15px;
+}
+
+/* COLORES POR ESTADO */
+.Asignado { border-left: 5px solid #f1c40f; }
+.Resuelto  { border-left: 5px solid #2ecc71; }
+.Cancelado { border-left: 5px solid #e74c3c; }
+
+
+.pendiente {
+  border-left: 6px solid #f1c40f;
+  background: #fff8e8;
+}

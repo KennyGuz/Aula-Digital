@@ -3,11 +3,11 @@ import { TicketModel } from "./TicketModel"
 import { UsuarioModel } from "./UsuarioModel"
 
 export interface HistorialTicketModel {
-  id: Number
-  id_ticket: Number
+  id: number
+  id_ticket: number
   estado: String
   fecha_cambio: Date
-  id_responsable: Number
+  id_responsable: number
   observaciones: String
   ticket: TicketModel
   responsable: UsuarioModel

@@ -1,0 +1,58 @@
+2025-11-28 22:29:32.227 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.asignacion.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:47:58
+
+  44 try {
+  45   const body = request.body;
+  46 
+→ 47   const newAsignacion = await this.prisma.asignacion.create({
+         data: {
+           id_ticket: "4",
+                      ~~~
+           id_tecnico: "2",
+           fecha_asignacion: "2025-11-28",
+           metodo: "Manual",
+           justificacion: "Justificacion"
+         }
+       })
+
+Argument `id_ticket`: Invalid value provided. Expected Int, provided String.
+2025-11-28 22:33:03.866 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.asignacion.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:47:58
+
+  44 try {
+  45   const body = request.body;
+  46 
+→ 47   const newAsignacion = await this.prisma.asignacion.create({
+         data: {
+           id_ticket: "4",
+                      ~~~
+           id_tecnico: "2",
+           fecha_asignacion: "2025-11-28",
+           metodo: "Manual",
+           justificacion: "Justificacion"
+         }
+       })
+
+Argument `id_ticket`: Invalid value provided. Expected Int, provided String.
+2025-11-28 22:52:32.136 error: 	USER--Se produjo un error interno del servidor 
+Invalid `prisma.asignacion.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:77:55
+
+  74 const result = await this.prisma.$transaction(async (prisma) => {
+  75   
+  76   // 1️⃣ Crear la asignación
+→ 77   const nuevaAsignacion = await prisma.asignacion.create({
+         data: {
+           id_ticket: "4",
+                      ~~~
+           id_tecnico: "2",
+           fecha_asignacion: new Date("2025-11-27T00:00:00.000Z"),
+           metodo: "Manual",
+           justificacion: "Justificacion",
+           id_regla_autotriage: null
+         }
+       })
+
+Argument `id_ticket`: Invalid value provided. Expected Int, provided String.

@@ -9,6 +9,11 @@ export class AsignacionRoutes {
         
         router.get('/',controller.get)
         router.get("/:id", controller.getById);
+        router.post('/', controller.create);
+        router.post('/autotriage', controller.autoAssignAll.bind(controller));
+        router.patch('/:id/estado', controller.cambiarEstadoTicket.bind(controller));
+
+
         return router
     }
 

@@ -1,0 +1,98 @@
+.detalle-wrapper {
+  min-height: 100vh;
+  background: #f5f7fb;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+}
+
+.detalle-card {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #d1d1d1;
+  color: #333;
+}
+
+.badge.leido {
+  background: #4caf50;
+  color: #fff;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.label {
+  font-weight: bold;
+  min-width: 75px;
+}
+
+.mensaje-box {
+  flex-direction: column;
+}
+
+.mensaje {
+  margin-top: 6px;
+  background: #f1f4fa;
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.footer {
+  margin-top: 18px;
+  text-align: right;
+  font-size: 13px;
+  color: #666;
+}
+
+.acciones {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-regresar {
+  border: none;
+  background: linear-gradient(135deg, #4e73df, #224abe);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-regresar:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}

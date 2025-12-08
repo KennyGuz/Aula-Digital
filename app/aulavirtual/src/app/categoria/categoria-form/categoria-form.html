@@ -1,67 +1,58 @@
 <form [formGroup]="categoriaForm" (ngSubmit)="submitCategoria()" novalidate>
-  <mat-card class="form-card">
+  <mat-card class="form-card pretty-card">
 
-    <!-- Campo para nombre de la categoria -->
-    <div>
-      <mat-form-field class="full-width" floatLabel="auto">
-        <mat-label>Nombre Categoria</mat-label>
-        <input matInput formControlName="nombre" placeholder="Nombre" />
-        @if (categoriaForm.controls['nombre'].invalid && categoriaForm.controls['nombre'].touched) {
+    <h2 class="form-title">{{titleForm}}</h2>
+
+    <!-- Campo: Nombre -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre de la Categoría</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej: Hardware" />
+      @if (categoriaForm.controls['nombre'].invalid && categoriaForm.controls['nombre'].touched) {
         <mat-error>
           @if (categoriaForm.controls['nombre'].errors?.['required']) { El nombre es obligatorio }
-          @if (categoriaForm.controls['nombre'].errors?.['minlength']) { El nombre debe tener al
-          menos 2 caracteres }
+          @if (categoriaForm.controls['nombre'].errors?.['minlength']) { Debe tener al menos 2 caracteres }
         </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Campo: Acuerdo del nivel de Servicio -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Acuerdo según el Nivel de Servicio</mat-label>
+      <mat-select formControlName="id_acuerdo_nivel_servicio">
+        @for (item of acuerdoNivelServicioList(); track item.id) {
+          <mat-option [value]="item.id">
+            Respuesta: {{ item.tiempo_max_respuesta }} min – Resolución: {{ item.tiempo_max_resolucion }} min
+          </mat-option>
         }
-      </mat-form-field>
-    </div>
+      </mat-select>
+    </mat-form-field>
 
+    <!-- Campo: Especialidades -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Especialidades</mat-label>
+      <mat-select formControlName="especialidades" multiple>
+        @for (item of especialidadesList(); track item.id) {
+          <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-    <!-- Campo para id_acuerdo_nivel_servicio -->
-    <div class="row">
-      <div class="col">
-        <mat-form-field class="full-width" floatLabel="auto">
-          <mat-label>Acuerdo segun el nivel del Servicio</mat-label>
-          <mat-select placeholder="id_acuerdo_nivel_servicio" formControlName="id_acuerdo_nivel_servicio">
-            @for (item of acuerdoNivelServicioList(); track item.id) {
-            <mat-option [value]="item.id">Respuesta: {{ item.tiempo_max_respuesta }}min - Resolucion - {{item.tiempo_max_resolucion}}min</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col">
-        <mat-form-field class="full-width" floatLabel="auto">
-          <mat-label>Especialidades</mat-label>
-          <mat-select placeholder="Especialidades" formControlName="especialidades" multiple>
-            @for (item of especialidadesList(); track item.id) {
-            <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
-
-        <div class="row">
-      <div class="col">
-        <mat-form-field class="full-width" floatLabel="auto">
-          <mat-label>Etiquetas</mat-label>
-          <mat-select placeholder="Etiquetas" formControlName="etiquetas" multiple>
-            @for (item of etiquetasList(); track item.id) {
-            <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
+    <!-- Campo: Etiquetas -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Etiquetas</mat-label>
+      <mat-select formControlName="etiquetas" multiple>
+        @for (item of etiquetasList(); track item.id) {
+          <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
     <!-- Botones -->
-    <mat-card-actions class="button-row">
-      <button mat-button class="btn-tertiary" type="button" (click)="onReset()">Reset</button>
-      <button mat-button class="btn-secondary" type="button" (click)="onBack()">Regresar</button>
-      <button mat-button class="btn-primary" type="submit">Guardar</button>
-    </mat-card-actions>
+    <div class="button-container">
+      <button mat-stroked-button color="warn" type="button" (click)="onReset()">Reset</button>
+      <button mat-stroked-button color="accent" type="button" (click)="onBack()">Regresar</button>
+      <button mat-raised-button color="primary" type="submit">Guardar</button>
+    </div>
+
   </mat-card>
 </form>

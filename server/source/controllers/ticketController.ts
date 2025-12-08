@@ -66,4 +66,39 @@ export class TicketController {
       next(error);
     }
   };
+
+  resolverTicket = async (req: Request, res: Response) => {
+  try {
+    const idTicket = Number(req.params.id);
+
+    const ticket = await this.prisma.ticket.update({
+      where: { id: idTicket },
+      data: {
+        estado: "Resuelto",
+        fecha_cierre: new Date()
+      }
+    });
+
+    // ✅ Registrar en historial
+    await this.prisma.historialTicket.create({
+      data: {
+        id_ticket: idTicket,
+        estado: "Resuelto",
+        fecha_cambio: new Date(),
+        id_responsable: 1, // puedes cambiarlo por el usuario logueado luego
+        observaciones: "Ticket marcado como resuelto"
+      }
+    });
+
+    return res.json({
+      ok: true,
+      ticket
+    });
+
+  } catch (error) {
+    console.error("Error resolviendo ticket:", error);
+    return res.status(500).json({ message: "Error al resolver el ticket" });
+  }
+};
+
 }

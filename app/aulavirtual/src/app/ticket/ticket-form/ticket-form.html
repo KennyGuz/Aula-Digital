@@ -1,59 +1,60 @@
 <form [formGroup]="ticketForm" (ngSubmit)="submitTicket()" novalidate>
+  <mat-card class="ticket-form-card">
+
+    <h2 class="form-title">Crear Ticket</h2>
+
     <input type="hidden" formControlName="id" />
-    <div class="row">
-        <div class="col">
-            <mat-form-field class="full-width" floatLabel="auto">
-                <mat-label>Titulo</mat-label>
-                <input matInput formControlName="titulo" placeholder="Titulo" />
-                @if(ticketForm.controls['titulo'].invalid && ticketForm.controls['titulo'].touched) {
-                <mat-error>
-                    @if(ticketForm.controls['titulo'].errors?.['required']) {El titulo es obligatorio}
-                    @if(ticketForm.controls['titulo'].errors?.['minlength']) {El titulo debe tener al menos 2
-                    caracteres}
-                </mat-error>
-                }
-            </mat-form-field>
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col">
-            <mat-form-field class="full-width" floatLabel="auto">
-                <mat-label>Descripcion</mat-label>
-                <input matInput formControlName="descripcion" placeholder="Descripcion" />
-                @if(ticketForm.controls['descripcion'].invalid &&
-                ticketForm.controls['descripcion'].touched) {
-                <mat-error>
-                    @if(ticketForm.controls['descripcion'].errors?.['required']) {La descripcion es
-                    obligatorio} @if(ticketForm.controls['descripcion'].errors?.['minlength']) {La descripcion
-                    debe tener al menos 2 caracteres}
-                </mat-error>
-                }
-            </mat-form-field>
-        </div>
-    </div>
-
+    <!-- Título -->
     <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Prioridad</mat-label>
-        <mat-select formControlName="prioridad">
-            <mat-option [value]="1">Baja</mat-option>
-            <mat-option [value]="2">Media</mat-option>
-            <mat-option [value]="3">Alta</mat-option>
-        </mat-select>
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="titulo" placeholder="Ej: Error en login" />
+      @if(ticketForm.controls['titulo'].invalid && ticketForm.controls['titulo'].touched) {
+        <mat-error>
+          @if(ticketForm.controls['titulo'].errors?.['required']) {El título es obligatorio}
+          @if(ticketForm.controls['titulo'].errors?.['minlength']) {Debe tener al menos 2 caracteres}
+        </mat-error>
+      }
     </mat-form-field>
 
+    <!-- Descripción -->
     <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Etiqueta</mat-label>
-        <mat-select formControlName="etiqueta">
-            @for(item of etiquetasList(); track item.id){
-            <mat-option [value]="item.id">
-                {{ item.nombre }}
-            </mat-option>
-            }
-
-        </mat-select>
-
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="descripcion" placeholder="Describe el problema..." rows="4"></textarea>
+      @if(ticketForm.controls['descripcion'].invalid && ticketForm.controls['descripcion'].touched) {
+        <mat-error>
+          @if(ticketForm.controls['descripcion'].errors?.['required']) {La descripción es obligatoria}
+          @if(ticketForm.controls['descripcion'].errors?.['minlength']) {Debe tener al menos 2 caracteres}
+        </mat-error>
+      }
     </mat-form-field>
 
-    <button matButton class="btn-primary" type="submit">Guardar</button>
+    <!-- Prioridad -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Prioridad</mat-label>
+      <mat-select formControlName="prioridad">
+        <mat-option [value]="1">Baja</mat-option>
+        <mat-option [value]="2">Media</mat-option>
+        <mat-option [value]="3">Alta</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Etiqueta -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Etiqueta</mat-label>
+      <mat-select formControlName="etiqueta">
+        @for(item of etiquetasList(); track item.id){
+          <mat-option [value]="item.id">{{ item.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Botón -->
+    <div class="btn-container">
+      <button mat-raised-button color="primary" class="btn-submit" type="submit">
+        Guardar Ticket
+      </button>
+    </div>
+
+  </mat-card>
 </form>

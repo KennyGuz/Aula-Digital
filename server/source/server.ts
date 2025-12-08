@@ -6,12 +6,16 @@ import path from 'path'
 import { ErrorMiddleware } from './middleware/error.middleware';
 import { AppRoutes } from './routes/routes';
 
+import passport from "passport";
+
 const rootDir = __dirname;
 
 const app: Express=express()
 
 // Acceder a la configuracion del archivo .env
 dotenv.config();
+
+import "./config/passport";
 // Puerto que escucha por defecto 300 o definido .env
 const port = process.env.PORT || 3000;
 // Middleware CORS para aceptar llamadas en el servidor
@@ -26,6 +30,8 @@ app.use(
     extended: true,
   })
 );
+app.use(passport.initialize());
+
 
 //---- Registro de rutas ----
 app.use(AppRoutes.routes)

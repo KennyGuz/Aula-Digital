@@ -1,0 +1,44 @@
+2025-12-02 17:28:48.650 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:34:50
+
+  31   next: NextFunction
+  32 ) => {
+  33   let id = parseInt(request.params.id);
+→ 34   const plataforma = await this.prisma.usuario.findUnique({
+         omit: {
+           contrasena_encriptada: true
+         },
+         where: {
+       +   id: Int
+         },
+         include: {
+           tecnico: {
+             include: {
+               tecnicoEspecialidad: {
+                 include: {
+                   especialidad: true
+                 }
+               }
+             }
+           },
+           historial_tickets: true,
+           notificaciones_enviadas: true,
+           notificaciones_recibidas: true,
+           tickets_solicitados: true
+         }
+       })
+
+Argument `id` is missing.
+2025-12-02 17:29:26.668 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:30:00.647 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:35:16.908 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:37:38.360 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:37:49.866 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:38:10.612 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:38:15.826 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:38:19.129 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:41:57.126 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:45:51.753 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:46:15.276 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-02 17:48:28.310 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"

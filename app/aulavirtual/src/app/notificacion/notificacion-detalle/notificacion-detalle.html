@@ -1,0 +1,35 @@
+<div class="detalle-wrapper" >
+
+  <div class="detalle-card">
+
+    <div class="header">
+      <h2>Detalle de Notificación</h2>
+      <span class="badge" [class.leido]="datos()?.estado === 'Leido'">
+        {{ datos()?.estado }}
+      </span>
+    </div>
+
+    <div class="fila">
+      <span class="label">Tipo:</span>
+      <span class="valor">{{ datos()?.tipo }}</span>
+    </div>
+
+    <div class="fila mensaje-box">
+      <span class="label">Mensaje:</span>
+      <p class="mensaje">{{ datos()?.mensaje }}</p>
+    </div>
+
+    <div class="footer">
+      <span><b>Fecha:</b> {{ datos()?.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+    
+    <div class="acciones">
+      <button class="btn-regresar" (click)="goBack()">
+        ⬅ Volver a notificaciones
+      </button>
+    </div>
+
+  </div>
+
+
+</div>

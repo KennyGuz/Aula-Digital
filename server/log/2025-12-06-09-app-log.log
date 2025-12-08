@@ -1,0 +1,108 @@
+2025-12-06 09:04:54.255 error: 	USER--Se produjo un error interno del servidor Cannot destructure property 'correo' of 'request.body' as it is undefined.
+2025-12-06 09:06:18.021 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:34:50
+
+  31   next: NextFunction
+  32 ) => {
+  33   let id = parseInt(request.params.id);
+→ 34   const plataforma = await this.prisma.usuario.findUnique({
+         omit: {
+           contrasena_encriptada: true
+         },
+         where: {
+       +   id: Int
+         },
+         include: {
+           tecnico: {
+             include: {
+               tecnicoEspecialidad: {
+                 include: {
+                   especialidad: true
+                 }
+               }
+             }
+           },
+           historial_tickets: true,
+           notificaciones_enviadas: true,
+           notificaciones_recibidas: true,
+           tickets_solicitados: true
+         }
+       })
+
+Argument `id` is missing.
+2025-12-06 09:07:02.554 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:34:50
+
+  31   next: NextFunction
+  32 ) => {
+  33   let id = parseInt(request.params.id);
+→ 34   const plataforma = await this.prisma.usuario.findUnique({
+         omit: {
+           contrasena_encriptada: true
+         },
+         where: {
+       +   id: Int
+         },
+         include: {
+           tecnico: {
+             include: {
+               tecnicoEspecialidad: {
+                 include: {
+                   especialidad: true
+                 }
+               }
+             }
+           },
+           historial_tickets: true,
+           notificaciones_enviadas: true,
+           notificaciones_recibidas: true,
+           tickets_solicitados: true
+         }
+       })
+
+Argument `id` is missing.
+2025-12-06 09:07:19.220 error: 	USER--Se produjo un error interno del servidor Cannot destructure property 'correo' of 'request.body' as it is undefined.
+2025-12-06 09:08:32.396 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'correo')
+2025-12-06 09:25:47.225 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:25:59.154 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:26:07.972 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:26:44.425 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:26:50.779 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:35:11.034 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.usuario.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\usuarioController.ts:36:50
+
+  33   next: NextFunction
+  34 ) => {
+  35   let id = parseInt(request.params.id);
+→ 36   const plataforma = await this.prisma.usuario.findUnique({
+         omit: {
+           contrasena_encriptada: true
+         },
+         where: {
+       +   id: Int
+         },
+         include: {
+           tecnico: {
+             include: {
+               tecnicoEspecialidad: {
+                 include: {
+                   especialidad: true
+                 }
+               }
+             }
+           },
+           historial_tickets: true,
+           notificaciones_enviadas: true,
+           notificaciones_recibidas: true,
+           tickets_solicitados: true
+         }
+       })
+
+Argument `id` is missing.
+2025-12-06 09:38:13.933 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:38:30.667 error: 	USER--Se produjo un error interno del servidor Unknown authentication strategy "local"
+2025-12-06 09:56:12.912 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'correo')
+2025-12-06 09:56:26.640 error: 	USER--Se produjo un error interno del servidor Cannot read properties of undefined (reading 'correo')

@@ -11,5 +11,8 @@ export const environment = {
     endPointCategoriaEspecialidad: "categoriaespecialidad",
     endPointCategoriaEtiqueta: "categoriaetiqueta",
     endPointAcuerdoNivelServicio: "acuerdonivelservicio",
-    endPointTecnicoEspecialidad: "tecnicoespecialidad"
+    endPointTecnicoEspecialidad: "tecnicoespecialidad",
+    endPointImagenTicket: "imagenticket",
+    endPointNotificacion: "notificacion",
+    endPointHistorialTicket: "historialticket",
 };

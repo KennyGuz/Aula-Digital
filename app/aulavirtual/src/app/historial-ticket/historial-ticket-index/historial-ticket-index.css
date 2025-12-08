@@ -1,0 +1,196 @@
+.historial-container {
+  padding: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== HEADER ===== */
+.historial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.historial-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ===== USUARIO INFO ===== */
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f6f9;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: #34495e;
+}
+
+/* ===== LISTA ===== */
+.historial-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== TARJETAS ===== */
+.historial-card {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== ICONO ===== */
+.historial-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+}
+
+.historial-icono mat-icon {
+  font-size: 40px;
+}
+
+/* ===== INFO ===== */
+.historial-info {
+  flex: 1;
+}
+
+.historial-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.historial-info p {
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.responsable {
+  font-style: italic;
+  font-size: 13px;
+  margin-top: 6px;
+  color: #777;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+/* ===== ESTADOS ===== */
+.ASIGNADO {
+  border-left: 6px solid #1976d2;
+  background: linear-gradient(90deg, #e3f2fd, #fff);
+}
+
+.ASIGNADO .badge {
+  background: #1976d2;
+}
+
+.EN\ PROCESO {
+  border-left: 6px solid #fbc02d;
+  background: linear-gradient(90deg, #fff8e1, #fff);
+}
+
+.EN\ PROCESO .badge {
+  background: #fbc02d;
+  color: #333;
+}
+
+.CERRADO {
+  border-left: 6px solid #388e3c;
+  background: linear-gradient(90deg, #e8f5e9, #fff);
+}
+
+.CERRADO .badge {
+  background: #388e3c;
+}
+
+/* ===== ICONOS COLORES ===== */
+.asignado {
+  color: #1976d2;
+}
+
+.cerrado {
+  color: #388e3c;
+}
+
+.proceso {
+  color: #fbc02d;
+}
+
+/* ===== SIN DATOS ===== */
+.sin-datos {
+  text-align: center;
+  padding: 50px 0;
+  color: #888;
+}
+
+.sin-datos mat-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+  color: #b0bec5;
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes fadeIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .historial-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .historial-icono {
+    justify-content: flex-start;
+  }
+}
+.historial-acciones {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.historial-acciones button {
+  border-radius: 20px;
+  font-weight: 500;
+  padding: 4px 16px;
+}
+
+.historial-acciones mat-icon {
+  margin-right: 6px;
+}

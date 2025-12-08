@@ -39,6 +39,29 @@ model Asignacion {
         metodo: "metodo 3",
         justificacion: "justificacion 3",
         id_regla_autotriage: 3
+    },
+    {
+        id_ticket: 3,
+        id_tecnico: 6,
+        fecha_asignacion: new Date("2025-09-26"),
+        metodo: "metodo 4",
+        justificacion: "justificacion 4",
+        id_regla_autotriage: 3
+    },
+    {
+        id_ticket: 3,
+        id_tecnico: 6,
+        fecha_asignacion: new Date("2025-09-25"),
+        metodo: "metodo 4",
+        justificacion: "justificacion 4",
+        id_regla_autotriage: 3
+    },
+    {
+        id_ticket: 3,
+        id_tecnico: 6,
+        fecha_asignacion: new Date("2025-09-24"),
+        metodo: "metodo 4",
+        justificacion: "justificacion 4",
+        id_regla_autotriage: 3
     }
-    
 ]

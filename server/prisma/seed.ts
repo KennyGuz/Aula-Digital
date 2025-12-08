@@ -68,7 +68,7 @@ const main = async () => {
                 titulo: "Problema de Hardware",
                 descripcion: "Eh tenido un problema con el hardware porque...",
                 fecha_creacion: new Date("2025-9-30"),
-                estado: "Pendiente",
+                estado: "Asignado",
                 prioridad: 1,
                 id_solicitante: 4,
                 id_categoria: 1,
@@ -95,6 +95,48 @@ const main = async () => {
             data: {
                 titulo: "Soporte a Usuario Final",
                 descripcion: "Eh tenido un problema con la maquina porque...",
+                fecha_creacion: new Date("2025-7-28"),
+                estado: "Asignado",
+                prioridad: 2,
+                id_solicitante: 5,
+                id_categoria: 2,
+                fecha_cierre: null
+            },
+        })
+
+        //Ticket 4
+        await prisma.ticket.create({
+            data: {
+                titulo: "Actualizacion incorrecta",
+                descripcion: "Eh tenido un problema a la hora de actualizar ya que...",
+                fecha_creacion: new Date("2025-7-28"),
+                estado: "Pendiente",
+                prioridad: 2,
+                id_solicitante: 5,
+                id_categoria: 2,
+                fecha_cierre: null
+            },
+        })
+
+        //Ticket 5
+        await prisma.ticket.create({
+            data: {
+                titulo: "Ayuda",
+                descripcion: "No se como active el...",
+                fecha_creacion: new Date("2025-7-28"),
+                estado: "Pendiente",
+                prioridad: 2,
+                id_solicitante: 5,
+                id_categoria: 2,
+                fecha_cierre: null
+            },
+        })
+
+        //Ticket 6
+        await prisma.ticket.create({
+            data: {
+                titulo: "Falla en la parte visual",
+                descripcion: "Despues de encender la computadora...",
                 fecha_creacion: new Date("2025-7-28"),
                 estado: "Pendiente",
                 prioridad: 2,

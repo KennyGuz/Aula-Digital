@@ -1,0 +1,41 @@
+<div class="tablero-semanal">
+    <h2 class="titulo-seccion">Agenda Semanal - Tickets Pendientes</h2>
+    <button>Automatico</button>
+    <div class="semana-grid">
+        @for (dia of diasSemana; track dia) {
+        <div class="dia">
+            <h3 class="dia-titulo">{{ dia | titlecase }}</h3>
+
+            <!-- LISTADO DE TICKETS -->
+            @for (a of getPendientesDia(dia); track a.id) {
+            <div class="card pendiente">
+                <h4>#{{ a.id_ticket }} - {{ a.ticket.titulo }}</h4>
+
+                <p>{{ a.ticket.descripcion }}</p>
+
+                <div class="info">
+                    <span><b>Prioridad:</b> {{ a.ticket.prioridad }}</span>
+                </div>
+
+                <div class="info">
+                    <span><b>Técnico:</b> {{ a.tecnico.usuario.nombre }}</span>
+                </div>
+
+                <div class="info">
+                    <span><b>Fecha:</b> {{ a.fecha_asignacion | date : 'dd/MM/yyyy' }}</span>
+                </div>
+
+                <div class="acciones">
+                    <a [routerLink]="['/tickets', a.id_ticket]">Ver</a>
+                    <button>Asignar Tecnico</button>
+                </div>
+            </div>
+            }
+
+            @if (getPendientesDia(dia).length === 0) {
+            <div class="vacio">Sin pendientes</div>
+            }
+        </div>
+        }
+    </div>
+</div>

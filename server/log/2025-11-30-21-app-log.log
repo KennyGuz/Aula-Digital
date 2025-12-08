@@ -1,0 +1,69 @@
+2025-11-30 21:28:15.784 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.asignacion.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:27:53
+
+  24   next: NextFunction
+  25 ) => {
+  26   let id = parseInt(request.params.id);
+→ 27   const plataforma = await this.prisma.asignacion.findUnique({
+         where: {
+       +   id: Int
+         },
+         include: {
+           ticket: true,
+           tecnico: {
+             include: {
+               usuario: true
+             }
+           },
+           regla_autotriage: true
+         }
+       })
+
+Argument `id` is missing.
+2025-11-30 21:38:34.101 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.asignacion.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:27:53
+
+  24   next: NextFunction
+  25 ) => {
+  26   let id = parseInt(request.params.id);
+→ 27   const plataforma = await this.prisma.asignacion.findUnique({
+         where: {
+       +   id: Int
+         },
+         include: {
+           ticket: true,
+           tecnico: {
+             include: {
+               usuario: true
+             }
+           },
+           regla_autotriage: true
+         }
+       })
+
+Argument `id` is missing.
+2025-11-30 21:41:29.998 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.asignacion.findUnique()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\asignacionController.ts:27:53
+
+  24   next: NextFunction
+  25 ) => {
+  26   let id = parseInt(request.params.id);
+→ 27   const plataforma = await this.prisma.asignacion.findUnique({
+         where: {
+       +   id: Int
+         },
+         include: {
+           ticket: true,
+           tecnico: {
+             include: {
+               usuario: true
+             }
+           },
+           regla_autotriage: true
+         }
+       })
+
+Argument `id` is missing.

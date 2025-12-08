@@ -9,7 +9,7 @@ export interface UsuarioModel {
   nombre: String
   correo: String
   contrasena_encriptada: String
-  rol: String
+  rol: string
   ultimo_inicio_sesion: Date
   carga_trabajo: number
   estado_disponibilidad: String

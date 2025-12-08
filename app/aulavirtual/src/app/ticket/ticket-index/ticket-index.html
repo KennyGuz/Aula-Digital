@@ -1,3 +1,19 @@
+@if(usuario?.rol === "Administrador"){
+<div class="create-btn-container center">
+
+     <a [routerLink]="['/ticket/pendiente']" class="create-btn">
+      <span class="icon">+</span>
+      Tickets Pendientes
+    </a>
+
+    <a [routerLink]="['/ticket/create']" class="create-btn">
+      <span class="icon">+</span>
+      Crear ticket
+    </a>
+
+  </div>
+}
+
 <div class="tickets-container">
   @if (datos().length > 0) {
     <div class="tickets-grid">

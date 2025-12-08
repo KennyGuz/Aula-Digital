@@ -1,0 +1,96 @@
+.detalle-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 10px;
+}
+
+/* ENCABEZADO */
+.detalle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.detalle-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #3f51b5;
+}
+
+/* CARD DE ESTADO */
+.estado-card {
+  display: flex;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-left: 8px solid #3f51b5;
+}
+
+.estado-card.Asignado {
+  border-color: #1976d2;
+}
+
+.estado-card.Cerrado {
+  border-color: #2e7d32;
+}
+
+.estado-card .estado-icono {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.estado-card mat-icon {
+  font-size: 48px;
+  color: #3f51b5;
+}
+
+.estado-info h3 {
+  margin: 0 0 10px 0;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #1976d2;
+  color: white;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* SECCIONES */
+.seccion {
+  margin-bottom: 25px;
+  padding: 20px;
+}
+
+.seccion h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+/* GRID DE INFORMACIÓN */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.grid p {
+  background: #f5f7fa;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* CARGANDO */
+.sin-datos {
+  text-align: center;
+  margin-top: 80px;
+  color: #777;
+}

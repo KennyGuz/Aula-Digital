@@ -48,4 +48,30 @@ export class TicketDetalle {
     return star;
   }
 
+  resolverTicket() {
+  const ticket = this.datos();
+
+  if (!ticket) return;
+
+  console.log("Resolviendo ticket:", ticket.id);
+
+  this.vjService.resolverTicket(ticket.id).subscribe({
+    next: (resp: any) => {
+      console.log("Ticket resuelto:", resp);
+
+      // ✅ Actualizar estado en pantalla sin recargar
+      this.datos.set({
+        ...ticket,
+        estado: "Resuelto",
+        fecha_cierre: new Date()
+      });
+
+    },
+    error: (err: any) => {
+      console.error("Error al resolver el ticket:", err);
+    }
+  });
+}
+
+
 }

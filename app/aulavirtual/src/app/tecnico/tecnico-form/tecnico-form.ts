@@ -63,7 +63,7 @@ export class TecnicoForm implements OnInit, OnDestroy {
     this.usuarioForm = this.fb.group({
       id: [null],
       nombre: [null, [Validators.required, Validators.minLength(2)]],
-      correo: [null, [Validators.required, Validators.minLength(2)]],
+      correo: [null, [Validators.required, Validators.minLength(2), Validators.email]],
       contrasena_encriptada: [null, [Validators.required, Validators.minLength(2)]],
       rol: [null, [Validators.required]],
       ultimo_inicio_sesion: [null],

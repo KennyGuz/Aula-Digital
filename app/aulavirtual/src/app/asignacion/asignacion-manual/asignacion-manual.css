@@ -1,0 +1,106 @@
+/* CONTENEDOR DEL FORMULARIO */
+form {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 30px 35px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* TÍTULO */
+h2 {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* LABELS */
+label {
+  font-weight: 600;
+  color: #374151;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* CAMPOS */
+select,
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+  background: #f9fafb;
+}
+
+/* EFECTO FOCUS */
+select:focus,
+input[type="date"]:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: #ffffff;
+}
+
+/* TEXTAREA */
+textarea {
+  resize: none;
+  min-height: 90px;
+}
+
+/* ESPACIADO ENTRE CAMPOS */
+br {
+  display: none;
+}
+
+label + select,
+label + input,
+label + textarea {
+  margin-bottom: 18px;
+}
+
+/* MENSAJE DE ERROR */
+p {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* BOTÓN */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* EFECTO HOVER */
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* BOTÓN DESHABILITADO */
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

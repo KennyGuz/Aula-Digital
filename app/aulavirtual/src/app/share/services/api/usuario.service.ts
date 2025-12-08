@@ -10,9 +10,16 @@ import { UsuarioModel } from "../../models/UsuarioModel";
 })
 export class UsuarioService extends BaseAPI<UsuarioModel> {
 
-    constructor(httpClient: HttpClient) { 
-        super(
-          httpClient,
-          environment.endPointUsuario);
-      }
+  constructor(httpClient: HttpClient) {
+    super(
+      httpClient,
+      environment.endPointUsuario);
+  }
+
+  getProfile() {
+    const http = (this as any).http;
+    return http.get(`${this.urlAPI}/profile`);
+  }
+
+
 }

@@ -24,12 +24,18 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { TicketDetalle } from './ticket-detalle/ticket-detalle';
 import { A11yModule } from "@angular/cdk/a11y";
 import { TicketForm } from './ticket-form/ticket-form';
+import { TicketPendiente } from './ticket-pendiente/ticket-pendiente';
+import { TicketHistorial } from './ticket-historial/ticket-historial';
+import { TicketHistorialDetalle } from './ticket-historial-detalle/ticket-historial-detalle';
 
 @NgModule({
   declarations: [
     TicketIndex,
     TicketDetalle,
-    TicketForm
+    TicketForm,
+    TicketPendiente,
+    TicketHistorial,
+    TicketHistorialDetalle
   ],
   imports: [
     CommonModule,

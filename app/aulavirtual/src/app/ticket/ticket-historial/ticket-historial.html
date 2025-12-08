@@ -1,0 +1,78 @@
+<div class="historial-container">
+
+  <!-- ENCABEZADO -->
+  <div class="historial-header">
+    <h2>
+      <mat-icon>history</mat-icon>
+      Historial de Tickets
+    </h2>
+
+    <button mat-stroked-button color="primary" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Volver
+    </button>
+  </div>
+
+  <!-- USUARIO -->
+  <div class="usuario-info" *ngIf="usuario">
+    <mat-icon>person</mat-icon>
+    <span>{{ usuario.nombre }} (ID: {{ usuario.id }})</span>
+  </div>
+
+  <!-- LISTA DE HISTORIAL -->
+  <div class="historial-lista">
+
+    @if (datos().length === 0) {
+      <div class="sin-datos">
+        <mat-icon>info</mat-icon>
+        <p>No hay historial de tickets disponible</p>
+      </div>
+    }
+
+    @for (h of datos(); track h.id) {
+      <mat-card class="historial-card" [ngClass]="h.estado">
+
+        <div class="historial-icono">
+          <mat-icon
+            [ngClass]="{
+              'asignado': h.estado === 'ASIGNADO',
+              'cerrado': h.estado === 'CERRADO',
+              'proceso': h.estado === 'EN PROCESO'
+            }"
+          >
+            {{ h.estado === 'ASIGNADO' ? 'assignment_ind' :
+               h.estado === 'CERRADO' ? 'check_circle' :
+               'schedule' }}
+          </mat-icon>
+        </div>
+
+        <div class="historial-info">
+          <h3>Ticket #{{ h.id_ticket }}</h3>
+
+          <p class="estado">
+            Estado:
+            <span class="badge" [ngClass]="h.estado">
+              {{ h.estado }}
+            </span>
+          </p>
+
+          <p>
+            <mat-icon>calendar_today</mat-icon>
+            {{ h.fecha_cambio | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+          <p>
+            <mat-icon>comment</mat-icon>
+            {{ h.observaciones }}
+          </p>
+
+          <p class="responsable">
+            Responsable: {{ h.id_responsable }}
+          </p>
+        </div>
+
+      </mat-card>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,9 @@
+2025-11-17 14:00:44.703 error: 	USER--Se produjo un error interno del servidor 
+Invalid `this.prisma.tecnicoEspecialidad.create()` invocation in
+F:\Universidad\Progra VI\Aula Virtual\server\source\controllers\tecnicoespecialidadController.ts:11:63
+
+   8 try {
+   9     const { id_tecnico, id_especialidad } = req.body;
+  10 
+→ 11     const rel = await this.prisma.tecnicoEspecialidad.create(
+Foreign key constraint violated on the fields: (`id_tecnico`)
